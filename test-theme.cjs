@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),{parseHTML}=require('linkedom');const {document,CustomEvent}=parseHTML('<html><head></head><body><button data-theme-toggle></button></body></html>');const storage=new Map();const motionMedia={matches:true,addEventListener(){}};const window={matchMedia:q=>q.includes('reduced-motion')?motionMedia:{matches:false,addEventListener(){}},addEventListener(){},dispatchEvent(){}};const ctx=vm.createContext({document,window,CustomEvent,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},console});vm.runInContext(fs.readFileSync('public/experience.js','utf8'),ctx);assert.equal(document.documentElement.dataset.theme,'light');window.IDTheme.set('dark');assert.equal(document.documentElement.dataset.theme,'dark');assert.equal(storage.get('myid-theme'),'dark');window.IDTheme.toggle();assert.equal(document.documentElement.dataset.theme,'light');assert.equal(document.querySelector('[data-theme-toggle]').getAttribute('aria-pressed'),'false');
+assert.equal(document.documentElement.dataset.motion,'off');
+window.IDMotion.set('system');
+assert.equal(window.IDMotion.enabled(),false);
+motionMedia.matches=false;
+window.IDMotion.set('color');
+assert.equal(document.documentElement.dataset.motion,'off');
+assert.equal(storage.get('myid-motion'),'color');
+window.IDMotion.set('system');
+assert.equal(document.documentElement.dataset.motion,'on');
+console.log('Theme checks passed: light/dark switching, saved preference, accessible toggle and reduced-motion path.');

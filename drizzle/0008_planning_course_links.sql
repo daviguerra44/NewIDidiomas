@@ -1,0 +1,1 @@
+ALTER TABLE `academy_terms` ADD `course_template_ids` text;

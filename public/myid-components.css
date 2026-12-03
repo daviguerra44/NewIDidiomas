@@ -1,0 +1,404 @@
+/* One component contract for student, teacher and administration. Loaded last. */
+.myedi-portal{--edi-radius:14px;--edi-control-radius:12px;--edi-space:22px;isolation:isolate;overflow-x:clip}
+.myedi-portal *,.edi-dialog *{box-sizing:border-box}
+.myedi-portal .edi-heading{position:static;inset:auto;width:100%;height:auto;min-height:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;transform:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 0 27px;margin:0}
+.edi-heading-copy{min-width:0;flex:1}.myedi-portal .edi-heading h1{overflow:visible;overflow-wrap:anywhere}.myedi-portal .edi-heading p{max-width:75ch}.edi-heading-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:10px;min-width:0;max-width:100%}
+.myedi-portal .edi-btn,.edi-dialog .edi-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:0;max-width:100%;min-height:42px;height:auto;padding:11px 15px;border:1px solid var(--edi-line,#dfe2e9);border-radius:var(--edi-control-radius,12px);font:600 12px/1.5 'DM Sans',sans-serif;letter-spacing:normal;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:anywhere;cursor:pointer;box-shadow:none;flex-shrink:0;position:static;transform:none}
+.myedi-portal .edi-btn:disabled,.edi-dialog .edi-btn:disabled{opacity:.55;cursor:wait}.edi-btn-danger{color:#b32735!important}.myedi-portal .edi-panel{min-width:0;border-radius:var(--edi-radius)}.myedi-portal .edi-panel-heading{flex-wrap:wrap;align-items:center;gap:12px}.myedi-portal .edi-panel-heading h2{min-width:0;flex:1;overflow-wrap:anywhere;margin:0}.myedi-portal .edi-main{min-width:0;overflow-wrap:anywhere}.myedi-portal .edi-main header.edi-topbar{position:static;inset:auto;transform:none;min-width:0;border-radius:0}
+.myedi-portal .edi-app input,.myedi-portal .edi-app select,.myedi-portal .edi-app textarea,.edi-dialog input,.edi-dialog select,.edi-dialog textarea{min-width:0;max-width:100%;border-radius:var(--edi-control-radius,12px);font-family:'DM Sans',sans-serif}.myedi-portal .edi-heading-actions select{max-width:100%}
+.myedi-portal .edi-nav{position:static!important;inset:auto!important;transform:none;display:flex!important;width:auto;height:auto;border-radius:0;box-shadow:none}.myedi-portal .edi-nav a{min-width:0;white-space:normal}.myedi-portal .edi-nav a span{overflow-wrap:anywhere}.myedi-portal .edi-sidebar{overflow-y:auto;overscroll-behavior:contain}.myedi-portal .edi-table-wrap{max-width:100%;overflow:auto}.edi-dialog{padding:27px;max-width:680px;border:1px solid var(--edi-line,#e7e9ef);border-radius:18px}.edi-dialog h2{font:700 21px/1.4 Manrope;letter-spacing:-.6px;margin:0 42px 25px 0}.edi-dialog .edi-modal-close{border-radius:10px}.edi-form-status{font-size:12px;line-height:1.6;color:#b32735;min-height:20px;margin:10px 0}.edi-form-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;border-top:1px solid var(--edi-line,#e7e9ef);padding-top:20px;margin-top:20px}
+@media(max-width:900px){.myedi-portal .edi-heading{align-items:flex-start;flex-wrap:wrap}.edi-heading-actions{justify-content:flex-start;flex-shrink:1}.myedi-portal .edi-report-head,.myedi-portal .edi-report-footer{flex-wrap:wrap}}
+@media(max-width:600px){.myedi-portal .edi-heading{gap:16px;padding:24px 0}.edi-heading-actions{width:100%}.edi-heading-actions .edi-btn{flex:1 1 150px}.edi-heading-actions select{width:100%}.myedi-portal .edi-main{padding-left:16px;padding-right:16px}.myedi-portal .edi-panel{padding:20px}.myedi-portal .edi-topbar-right{gap:8px}.myedi-portal #edi-save-status{display:none}.edi-dialog{padding:22px;width:calc(100% - 24px)}.myedi-portal .edi-library-toolbar select{min-width:0;width:100%}}
+
+
+/* Identidade do MyID. Tema muda cor, não a geometria dos componentes. */
+.myedi-portal{--myid-bg:#f7f4f7;--myid-surface:#fff;--myid-ink:#27202a;--myid-muted:#5d5261;--myid-line:#ded5df;--myid-soft:#f1eaf0;--myid-brand:#970a38;--myid-focus:#a7154d;color-scheme:light}
+html[data-theme=dark] .myedi-portal{--myid-bg:#130f17;--myid-surface:#201923;--myid-ink:#f8eef6;--myid-muted:#cbbdcb;--myid-line:#4b3b4b;--myid-soft:#332635;--myid-brand:#ff8ab1;--myid-focus:#ff8ab1;color-scheme:dark}
+.myedi-portal .edi-app,.myedi-portal .edi-app.myid-staff{--edi-bg:var(--myid-bg);--edi-ink:var(--myid-ink);--edi-muted:var(--myid-muted);--edi-line:var(--myid-line);--edi-card:var(--myid-surface);--edi-soft:var(--myid-soft);--staff-bg:var(--myid-bg);--staff-surface:var(--myid-surface);--staff-text:var(--myid-ink);--staff-muted:var(--myid-muted);--staff-border:var(--myid-line);--staff-surface-soft:var(--myid-soft);font-family:'DM Sans',system-ui,sans-serif}
+html[data-theme] .myedi-portal .edi-app .edi-main{background:var(--myid-bg);color:var(--myid-ink)}
+html[data-theme] .myedi-portal .edi-app :is(.edi-sidebar,.edi-account-menu,.edi-panel){background-color:var(--myid-surface);border-color:var(--myid-line);color:var(--myid-ink)}
+.myedi-portal .edi-app :is(h1,h2,h3){font-family:Manrope,'DM Sans',system-ui,sans-serif}
+.myedi-portal :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--myid-focus);outline-offset:3px}
+.myedi-portal .edi-account-menu :is(a,button):focus-visible{outline:2px solid var(--myid-focus);outline-offset:0}
+.myedi-portal .edi-search-field,.edi-dialog .edi-search-field{display:grid;flex:1 1 15rem;gap:.35rem;min-width:0}
+.edi-search-label{font-size:.75rem;font-weight:600}
+.edi-search-control{position:relative;display:flex;align-items:center;min-width:0}
+.edi-search-control>svg{position:absolute;inset-inline-start:.8rem;width:1rem;height:1rem;color:var(--myid-muted,var(--edi-muted,#5d5261));pointer-events:none}
+.myedi-portal .edi-app .edi-search-control>input,.edi-dialog .edi-search-field .edi-search-control>input{
+  appearance:none;width:100%;min-height:44px;margin:0;padding:.65rem 2.85rem;
+  border:1px solid var(--myid-line,var(--edi-line,#ded5df));border-radius:var(--edi-control-radius,12px);
+  background:var(--myid-surface,var(--edi-card,#fff));color:var(--myid-ink,var(--edi-ink,#27202a));font-size:.875rem
+}
+.edi-search-control>input::-webkit-search-cancel-button{appearance:none}
+.edi-search-control>input::placeholder{color:var(--myid-muted,var(--edi-muted,#5d5261));opacity:1}
+.edi-search-clear{
+  position:absolute;inset-inline-end:.25rem;display:grid;place-items:center;width:2.25rem;height:2.25rem;
+  padding:0;border:0;border-radius:9px;background:transparent;color:var(--myid-ink,var(--edi-ink,#27202a));cursor:pointer
+}
+.edi-search-clear[hidden]{display:none}
+.edi-search-clear>svg{width:1rem;height:1rem}
+.edi-search-clear:hover{background:var(--myid-soft,var(--edi-soft,#f1eaf0))}
+.edi-search-clear:active{background:color-mix(in srgb,var(--myid-brand,var(--edi-red,#970a38)) 18%,transparent)}
+.myedi-portal .edi-search-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin-bottom:1.25rem}
+.myedi-portal .edi-search-toolbar label{display:flex;align-items:center;gap:.5rem}
+.myedi-portal .edi-search-toolbar input[type=checkbox]{width:auto;accent-color:#970a38}
+.myedi-portal .edi-list{display:grid;min-width:0}
+.myedi-portal .edi-list-row{min-width:0;border-bottom:1px solid var(--edi-line)}
+.myedi-portal .edi-list-empty{text-align:center}
+.myedi-portal .edi-table-wrap:focus-visible{outline:2px solid var(--myid-focus);outline-offset:3px}
+.myedi-portal .attendance-late{color:#81562a}
+.myedi-portal :is(.edi-calendar-day,.edi-attendance-badge).attendance-late{background:#fff2e4;border-color:#e3c4a3}
+html[data-theme=dark] .myedi-portal .attendance-late{color:#ffd4ad}
+html[data-theme=dark] .myedi-portal :is(.edi-calendar-day,.edi-attendance-badge).attendance-late{background:#463024;border-color:#89634a}
+@media(max-width:600px){.myedi-portal .edi-search-toolbar .edi-search-field{flex-basis:100%}}
+#portal .edi-pending{min-height:52vh;padding:clamp(1.25rem,6vw,5rem);background:var(--myid-bg,#f7f4f7);color:var(--myid-ink,#27202a)}
+.edi-pending-label{font-weight:650}.edi-pending-skeleton{display:grid;gap:.8rem;max-width:48rem;margin-top:1rem}
+.edi-pending-skeleton i{display:block;height:3.2rem;background:var(--myid-soft,#f1eaf0);border-radius:.75rem}
+.edi-pending-skeleton i:first-child{width:42%;height:1.1rem}
+
+/* Account controls: native, keyboard-operable checkboxes with a shared visual. */
+#portal input[type=checkbox],#academy-dialog input[type=checkbox],#myid-login-dialog input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;display:inline-grid;place-content:center;
+  width:1.1rem;height:1.1rem;min-width:1.1rem;min-height:1.1rem;margin:0;padding:0;vertical-align:middle;
+  border:1.5px solid #a76b82!important;border-radius:.3rem;background:transparent!important;color:#fff!important;cursor:pointer
+}
+:where(.site-inline-feedback,#myid-entry-status,#myid-connection-message,#planning-note,.edi-form-status):not(:empty){padding:.56rem .72rem;border-radius:8px;border:0;background:color-mix(in srgb,var(--notice-bg) 9%,transparent);color:var(--staff-text,var(--edi-ink,var(--ink)));font-size:.84rem;line-height:1.45}
+:where(.site-inline-feedback,#myid-entry-status,#myid-connection-message,#planning-note,.edi-form-status)[data-tone=error]:not(:empty){background:var(--notice-error);color:var(--notice-error-text)}
+.myid-connection #myid-connection-message[data-tone=error]:not(:empty){color:var(--notice-error-text)}
+.myid-connection #myid-connection-message[data-tone=neutral]:not(:empty){color:var(--edi-ink,var(--ink))}
+.myid-sync-warning{border:0;background:color-mix(in srgb,var(--notice-bg) 8%,transparent);color:var(--edi-ink,var(--ink))}
+html[data-theme=dark] .myid-sync-warning{border:0;background:color-mix(in srgb,var(--notice-bg) 8%,transparent);color:var(--edi-ink,var(--ink))}
+#portal input[type=checkbox]:checked,#academy-dialog input[type=checkbox]:checked,#myid-login-dialog input[type=checkbox]:checked{background:#a80b42!important;border-color:#a80b42!important}
+#portal input[type=checkbox]:checked::before,#academy-dialog input[type=checkbox]:checked::before,#myid-login-dialog input[type=checkbox]:checked::before{
+  content:"";width:.3rem;height:.55rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)
+}
+#portal input[type=checkbox]:focus-visible,#academy-dialog input[type=checkbox]:focus-visible,#myid-login-dialog input[type=checkbox]:focus-visible{outline:2px solid #d94475;outline-offset:3px}
+#portal input[type=checkbox]:disabled,#academy-dialog input[type=checkbox]:disabled{opacity:.55;cursor:not-allowed}
+@media(forced-colors:active){#portal input[type=checkbox],#academy-dialog input[type=checkbox],#myid-login-dialog input[type=checkbox]{appearance:auto;-webkit-appearance:auto}#portal input[type=checkbox]::before,#academy-dialog input[type=checkbox]::before,#myid-login-dialog input[type=checkbox]::before{content:none!important}}
+/* Shared account popover and grouped navigation. */
+.edi-account-anchor{position:relative;margin-top:auto}
+.edi-account-trigger{width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.edi-account-menu{position:absolute;left:14px;right:14px;bottom:calc(100% + 10px);z-index:80;padding:7px;border:1px solid var(--edi-line,#dfe2e9);border-radius:14px;background:var(--edi-card,#fff);box-shadow:0 18px 48px rgba(34,18,29,.2)}
+.edi-account-menu[hidden]{display:none}
+.edi-account-menu a,.edi-account-menu button{display:flex;align-items:center;width:100%;min-height:40px;padding:9px 11px;border:0;border-radius:9px;background:transparent;color:inherit;font:600 13px/1.3 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
+.edi-account-menu a:hover,.edi-account-menu button:hover,.edi-account-menu a:focus-visible,.edi-account-menu button:focus-visible{background:var(--edi-soft,#f5edf2);outline:2px solid transparent}
+.edi-account-menu .danger{color:#b32735}
+.edi-nav-group{display:grid;gap:3px}
+.edi-nav-group+.edi-nav-group{margin-top:15px}
+.edi-nav-group>span{padding:0 12px 5px;color:var(--edi-muted,#6f7482);font:700 10px/1.4 'DM Sans',sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.edi-breadcrumbs{display:flex;align-items:center;gap:8px;color:var(--edi-muted,#6f7482);font-size:13px}
+.edi-breadcrumbs b{color:var(--edi-ink,#252936);font-weight:650}
+.footer-legal{display:flex;align-items:center;gap:18px}
+.privacy-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr);gap:28px;padding-bottom:70px}
+.privacy-copy,.privacy-preferences{padding:30px;border:1px solid var(--line);border-radius:24px;background:var(--paper)}
+.privacy-copy h2,.privacy-preferences h2{font:700 24px/1.25 Manrope,sans-serif;margin:0 0 14px}
+.privacy-copy h3{font:700 17px/1.35 Manrope,sans-serif;margin:28px 0 9px}
+.privacy-copy p,.privacy-copy li,.privacy-preferences p{font-size:15px;line-height:1.7;color:var(--muted)}
+.privacy-copy ul{padding-left:20px}
+.privacy-status{display:grid;gap:10px;margin:22px 0}
+.privacy-status div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.privacy-status strong{color:#247247}
+@media(max-width:800px){.privacy-layout{grid-template-columns:1fr}.footer-legal{flex-wrap:wrap}.edi-account-menu{position:fixed;left:16px;right:16px;bottom:16px}}
+/* The same feedback surface serves the public site and every MyID workspace. */
+:root{--notice-bg:#241d22;--notice-text:#fff;--notice-error:#941e3a;--notice-error-text:#fff;--notice-shadow:0 8px 26px #21101d36;--motion-fast:150ms;--motion-ease:cubic-bezier(.4,0,.2,1)}
+html[data-theme=dark]{--notice-bg:#f5edf2;--notice-text:#281e27;--notice-error:#80233d;--notice-error-text:#fff;--notice-shadow:0 8px 26px #08050966}
+.site-toast{position:fixed;z-index:1200;inset-inline-end:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));max-width:min(25rem,calc(100vw - 32px));width:max-content;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 160ms ease,visibility 160ms}
+.site-toast.show{opacity:1;visibility:visible}
+.site-toast-content{display:flex;align-items:center;gap:.65rem;padding:.75rem .95rem;border-radius:12px;background:var(--notice-bg);color:var(--notice-text);box-shadow:var(--notice-shadow);font-size:.875rem;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.site-toast[data-tone=error] .site-toast-content{background:var(--notice-error);color:var(--notice-error-text)}
+.site-toast-check{width:1.2rem;height:1.2rem;flex:none}
+@keyframes site-notice-in{from{opacity:0;translate:0 6px}to{opacity:1;translate:0}}
+@keyframes site-complete-check{from{scale:.6;opacity:.15}65%{scale:1.14}to{scale:1;opacity:1}}
+:where(.btn,.edi-btn,.edi-icon-btn,.edi-text-btn){transition:background-color var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast),box-shadow var(--motion-fast),filter var(--motion-fast),translate var(--motion-fast) var(--motion-ease)}
+:where(.btn,.edi-btn,.edi-icon-btn,.edi-text-btn):focus-visible{outline:2px solid var(--edi-red,#a8003b);outline-offset:3px}
+:where(.edi-btn,.edi-icon-btn)[aria-busy=true]{opacity:.64;cursor:progress}
+@media(prefers-reduced-motion:no-preference){
+ .site-toast.show .site-toast-content{animation:site-notice-in .22s var(--motion-ease) both}
+ .site-toast.show .site-toast-check{animation:site-complete-check .38s var(--motion-ease) both}
+ :where(.course-card,.video-card,.edi-course-tile,.academy-course-card,.academy-overview-metric,.edi-material):not([hidden]){transition:translate .17s var(--motion-ease),scale .17s var(--motion-ease),border-color .17s,box-shadow .17s}
+ @media(hover:hover) and (pointer:fine){
+  :where(.btn,.edi-btn,.edi-icon-btn,.edi-text-btn):not(:disabled):hover{filter:brightness(1.06);translate:0 -1px}
+  :where(.course-card,.video-card,.edi-course-tile,.academy-course-card,.academy-overview-metric,.edi-material):hover{translate:0 -2px;scale:1.009}
+ }
+ :where(.btn,.edi-btn,.edi-icon-btn,.edi-text-btn):not(:disabled):active{translate:0 1px}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-toast,:where(.btn,.edi-btn,.edi-icon-btn,.edi-text-btn){transition:none}
+}
+
+:root{--interaction-speed:160ms;--interaction-lift:-2px;--interaction-card-scale:1.006;--interaction-curve:cubic-bezier(.4,0,.2,1)}
+:is(.edi-btn,.edi-icon-btn,.edi-text-btn,.btn,.edi-nav a,.edi-side-profile,.academy-plan-day,.report-students button){transition:color var(--interaction-speed),background-color var(--interaction-speed),border-color var(--interaction-speed),box-shadow var(--interaction-speed),translate var(--interaction-speed) var(--interaction-curve)}
+@media(hover:hover) and (pointer:fine){
+ :is(.edi-btn,.edi-icon-btn,.edi-text-btn,.btn,.edi-nav a,.academy-plan-day,.report-students button):not([disabled]):hover{box-shadow:inset 0 0 0 1px currentColor}
+}
+:is(.edi-btn,.edi-icon-btn,.edi-text-btn,.btn,.edi-nav a,.edi-side-profile,.academy-plan-day,.report-students button):not([disabled]):active{filter:brightness(.95)}
+:is(.edi-app,.edi-dialog) input[type=file]::file-selector-button{border:1px solid var(--staff-border,var(--edi-line,#cdb9c4));border-radius:8px;background:var(--staff-surface-soft,var(--edi-panel,#f7ecf0));color:var(--staff-text,var(--edi-ink,#38152a));padding:.5rem .75rem;margin-inline-end:.7rem;font:inherit;font-weight:650;cursor:pointer;transition:background-color var(--interaction-speed),border-color var(--interaction-speed)}
+:is(.edi-app,.edi-dialog) input[type=file]::file-selector-button:hover{border-color:var(--edi-red,#a81148);background:color-mix(in srgb,var(--edi-red,#a81148) 10%,var(--edi-panel,#fff))}
+html[data-theme=dark] :is(.edi-app,.edi-dialog) input[type=file]::file-selector-button{background:#312032;color:#fff3f8;border-color:#684b60}
+html[data-theme=dark] :is(.edi-app,.edi-dialog) input[type=file]::file-selector-button:hover{background:#4a263c}
+html[data-motion=off] :is(*, *::before, *::after){animation-duration:.001ms!important;animation-iteration-count:1!important;transition-property:color,background-color,border-color,box-shadow,outline-color!important;scroll-behavior:auto!important}
+html[data-motion=off] :is(.edi-btn,.edi-icon-btn,.edi-text-btn,.btn,.edi-course-tile,.course-card,.video-card,.academy-course-card,.academy-widget-panel,.academy-task,.academy-overview-performance){scale:none!important;translate:none!important}
+html[data-motion=off] :is(.edi-course-tile,.course-card,.video-card,.academy-course-card,.academy-widget-panel,.academy-task,.academy-overview-performance,.btn,.edi-btn):is(:hover,:active){transform:none!important}
+html[data-motion=off] [data-parallax]{--scroll-shift:0px!important;--scroll-tilt:0deg!important}
+html[data-motion=off] :is([data-reveal],.reveal){opacity:1!important;transform:none!important}
+:is(.edi-panel,.edi-resource,.edi-course-tile,.course-card,.video-card,.academy-library-card,.academy-template-card,.academy-course-card){transition:border-color var(--interaction-speed),background-color var(--interaction-speed),box-shadow var(--interaction-speed),translate var(--interaction-speed) var(--interaction-curve),scale var(--interaction-speed) var(--interaction-curve)}
+@media(hover:hover) and (pointer:fine){
+ :is(.edi-panel,.edi-resource,.edi-course-tile,.course-card,.video-card,.academy-library-card,.academy-template-card,.academy-course-card):hover{border-color:color-mix(in srgb,var(--staff-primary,var(--edi-red,#a81148)) 38%,var(--staff-border,var(--edi-line,#dec6d2)))}
+ :is(.edi-resource,.edi-course-tile,.course-card,.video-card,.academy-library-card,.academy-template-card,.academy-course-card):hover{translate:0 var(--interaction-lift);scale:var(--interaction-card-scale)}
+}
+html[data-motion=off] :is(.edi-resource,.academy-library-card,.academy-template-card){translate:none!important;scale:none!important}
+.edi-student-sidebar{display:none}
+@media(min-width:761px){
+ .myid-student .edi-student-sidebar{display:inline-flex}
+ .myid-student .edi-topbar-right{margin-inline-start:auto}
+ .edi-app.myid-student{transition:grid-template-columns .18s var(--interaction-curve,ease)}
+ .edi-app.myid-student.sidebar-collapsed{grid-template-columns:68px minmax(0,1fr)}
+ .myid-student.sidebar-collapsed .edi-sidebar{padding-inline:9px}
+ .myid-student.sidebar-collapsed .edi-logo,.myid-student.sidebar-collapsed .edi-nav a,.myid-student.sidebar-collapsed .edi-side-profile{justify-content:center;padding-inline:0}
+ .myid-student.sidebar-collapsed .edi-account-menu{inset-inline-start:0;min-width:168px}
+}
+
+/* Shared motion and navigation controls */
+.edi-nav-item{position:relative;display:flex;align-items:center;min-width:0;border-radius:10px;isolation:isolate}
+.edi-nav-item>a{flex:1 1 auto;min-width:0;min-height:40px}
+.edi-nav-item .edi-sort-grip{position:absolute;inset-inline-end:3px;width:25px;height:30px;min-height:30px;padding:0;opacity:0;color:var(--edi-muted,#6d5264);background:var(--staff-surface,var(--edi-panel,#fff))}
+.edi-nav-item:hover .edi-sort-grip,.edi-nav-item:focus-within .edi-sort-grip,.edi-nav-item[data-sort-dragging] .edi-sort-grip{opacity:1}
+.edi-sort-grip{touch-action:none;user-select:none;cursor:grab;transition:opacity var(--interaction-speed) var(--interaction-curve),color var(--interaction-speed),background-color var(--interaction-speed)}
+[data-sort-dragging] .edi-sort-grip{cursor:grabbing}
+[data-sort-key]{position:relative}
+[data-sort-key][data-sort-dragging]{z-index:8;cursor:grabbing;transition:none!important}
+[data-sidebar-editing=true] .edi-nav-item,[data-editing-widgets=true] .edi-widget-slot{cursor:grab;touch-action:none;user-select:none}
+[data-sidebar-editing=true] .edi-nav-item a{cursor:grab}
+.edi-sort-grip:not(:focus-visible){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;clip-path:inset(50%)}
+@media(pointer:coarse){.edi-nav-item .edi-sort-grip{opacity:.85}.edi-nav-item>a{padding-inline-end:28px}}
+@media(min-width:761px){
+ :is(.myid-staff,.myid-student) .edi-sidebar{transition:padding-inline 180ms var(--interaction-curve)}
+ :is(.myid-staff,.myid-student) :is(.edi-logo strong,.edi-nav-item>a>span,#academy-profile,.edi-side-profile strong){display:inline-block;max-inline-size:11rem;min-inline-size:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:opacity 100ms var(--interaction-curve) 150ms}
+ :is(.myid-staff,.myid-student).sidebar-collapsed :is(.edi-logo strong,.edi-nav-item>a>span,#academy-profile,.edi-side-profile strong){max-inline-size:0;opacity:0;visibility:hidden;transition:none}
+ .myedi-portal :is(.myid-staff,.myid-student) .edi-sidebar{overflow:visible;min-height:0;max-height:100dvh}
+ .myedi-portal :is(.myid-staff,.myid-student) .edi-sidebar .edi-nav{min-height:0;overflow-y:auto}
+ :is(.myid-staff,.myid-student).sidebar-collapsed .edi-sidebar .edi-account-menu{inset-inline-start:calc(100% + 8px);inset-inline-end:auto;bottom:0;min-width:176px}
+ :is(.myid-staff,.myid-student).sidebar-collapsed .edi-nav-item>a{justify-content:center;gap:0}
+ :is(.myid-staff,.myid-student).sidebar-collapsed .edi-nav-item .edi-sort-grip{inset-inline-end:-2px;width:18px}
+}
+:where(.edi-btn,.edi-icon-btn,.edi-text-btn,.edi-nav-item>a,.btn){-webkit-tap-highlight-color:#ad1d5140}
+.edi-app .edi-heading-sticky{position:sticky;top:0;z-index:24;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;padding:.65rem .8rem;border:1px solid var(--staff-border,var(--edi-line));border-radius:15px;background:color-mix(in srgb,var(--staff-surface,var(--edi-panel,#fff)) 88%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.edi-heading-sticky .edi-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;flex-wrap:wrap}
+.edi-heading-sticky .edi-btn{white-space:nowrap;min-height:36px}
+.edi-avatar-form{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center}
+.edi-avatar-preview{display:grid;place-items:center;inline-size:64px;block-size:64px;overflow:hidden;border-radius:50%;background:var(--staff-surface-soft,var(--edi-panel));border:1px solid var(--staff-border,var(--edi-line));font-weight:750}
+.edi-avatar-preview img,.edi-side-profile .edi-avatar img{width:100%;height:100%;object-fit:cover}
+.edi-avatar-form .edi-avatar-file label{display:block;margin:0;font-weight:650}
+.edi-avatar-form .edi-avatar-file small{color:var(--staff-muted,var(--edi-muted))}
+.edi-avatar-form .edi-form-status{grid-column:1/-1;margin:0}
+.edi-avatar-form .edi-form-status:empty{display:none}
+.edi-calendar-day.calendar-no-lesson{display:grid;place-items:center;color:var(--edi-muted);font-size:.875rem}
+.edi-calendar-day.calendar-no-lesson:not(.is-today){background:transparent;border-color:transparent}
+.edi-calendar-day.is-scheduled.attendance-unmarked,.edi-calendar-lesson-key{color:#a8003b}
+html[data-theme=dark] :is(.edi-calendar-day.is-scheduled.attendance-unmarked,.edi-calendar-lesson-key){color:#ff95ba}
+@media(max-width:600px){
+ .edi-app .edi-heading-sticky{justify-content:flex-start;padding:.45rem .57rem}
+ .edi-avatar-form{grid-template-columns:auto minmax(0,1fr)}
+ .edi-avatar-form>button{grid-column:1/-1;justify-self:end}
+}
+@media print{.edi-app .edi-heading-sticky{position:static;background:none;backdrop-filter:none}}
+
+/* Stable #MyID navigation and native form controls. */
+.edi-app[data-sidebar-editing=false] .edi-nav-item .edi-sort-grip,.edi-sidebar-edit-done[hidden]{display:none!important}
+.edi-app[data-sidebar-editing=true] .edi-nav-item .edi-sort-grip{opacity:1}
+.edi-app[data-sidebar-editing=true] .edi-nav-item>a{padding-inline-end:28px}
+.edi-sidebar-edit-done{margin:.35rem .15rem;min-height:31px;overflow:hidden}
+.edi-app.sidebar-collapsed[data-sidebar-editing=true] .edi-sidebar-edit-done{font-size:.66rem;padding:.3rem .2rem;line-height:1.2}
+.edi-sidebar-settings{margin-block:1rem}
+:is(.myid-staff,.myid-student) .edi-logo>span{flex:0 0 42px;width:42px;height:42px;min-width:42px}
+:is(.myid-staff,.myid-student) .edi-side-profile{box-shadow:none;border-radius:11px}
+:is(.myid-staff,.myid-student) .edi-side-profile:hover{box-shadow:none;background:color-mix(in srgb,var(--staff-primary,var(--edi-red,#9e073d)) 9%,transparent)}
+:root{--myid-select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2374596a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-theme=dark]{--myid-select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23dfc7d5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:is(#portal .edi-app,#academy-dialog,#edi-dialog) select:not([multiple]){appearance:none!important;-webkit-appearance:none!important;min-height:39px;padding-inline-end:2.25rem;background-image:var(--myid-select-arrow)!important;background-repeat:no-repeat!important;background-size:14px 14px!important;background-position:right .72rem center!important}
+html[data-theme=dark] :is(#portal .edi-app,#academy-dialog,#edi-dialog) select:not([multiple]){color-scheme:dark;background-image:var(--myid-select-arrow)!important}
+html[data-theme=dark] :is(#portal .edi-app,#academy-dialog,#edi-dialog){--myid-control:#2d202b;--myid-control-hover:#3a2835;--myid-control-line:#634757;--myid-control-text:#fff1f7}
+html[data-theme=dark] :is(#portal .edi-app,#academy-dialog,#edi-dialog) :is(.edi-btn,.edi-icon-btn):not(.primary):not(.edi-btn-danger){background:var(--myid-control);border-color:var(--myid-control-line);color:var(--myid-control-text)}
+html[data-theme=dark] :is(#portal .edi-app,#academy-dialog,#edi-dialog) :is(.edi-btn,.edi-icon-btn):not(.primary):not(.edi-btn-danger):not([disabled]):hover{background:var(--myid-control-hover);border-color:#9a617d;color:var(--myid-control-text);box-shadow:none}
+html[data-theme=dark] :is(#portal .edi-app,#academy-dialog,#edi-dialog) .edi-btn.primary{background:#9c174a;border-color:#b62e61;color:#fff}
+html[data-theme=dark] :is(#portal .edi-app,#academy-dialog,#edi-dialog) .edi-btn.primary:not([disabled]):hover{background:#b52257;border-color:#c63d6c;color:#fff;box-shadow:none}
+html[data-theme=dark] :is(#portal .edi-app,#academy-dialog,#edi-dialog) :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background-color:#201720!important;border-color:#634757!important;color:#fff2fa!important}
+html[data-theme-switching],html[data-theme-switching] *,html[data-theme-switching] *::before,html[data-theme-switching] *::after{transition:none!important}
+
+/* Shared cards and controls for the three MyID workspaces. */
+:root{--myid-action-fill:#a40b3c;--myid-action-hover:#86082f;--myid-action-on-fill:#fff;--myid-action-danger:#9d263c}
+html[data-theme=dark]{--myid-action-fill:#b92155;--myid-action-hover:#ce3067;--myid-action-on-fill:#fff;--myid-action-danger:#ff9aab}
+:is(.myedi-portal,.edi-dialog) .edi-btn:where(:not(.primary,.danger,.edi-btn-danger)){background-color:var(--myid-control-surface);border-color:var(--myid-control-line);color:var(--myid-control-ink)}
+:is(.myedi-portal,.edi-dialog) .edi-btn:where(:not(.primary,.danger,.edi-btn-danger)):hover{background-color:var(--myid-control-hover)}
+:is(.myedi-portal,.edi-dialog) .edi-btn.primary{background-color:var(--myid-action-fill);border-color:var(--myid-action-fill);color:var(--myid-action-on-fill)}
+:is(.myedi-portal,.edi-dialog) .edi-btn.primary:where(:not(:disabled)):hover{background-color:var(--myid-action-hover);border-color:var(--myid-action-hover)}
+:is(.myedi-portal,.edi-dialog) :is(.edi-btn,.edi-text-btn):is(.danger,.edi-btn-danger){color:var(--myid-action-danger)!important}
+
+:root{--myid-control-surface:#fff;--myid-control-ink:#332632;--myid-control-line:#d7c5d2;--myid-control-hover:#f5e9f0;--myid-control-selected:#f2dbe6}
+html[data-theme=dark]{--myid-control-surface:#261d28;--myid-control-ink:#fff3fa;--myid-control-line:#61495d;--myid-control-hover:#39293b;--myid-control-selected:#492d40}
+:is(.myedi-portal,.edi-dialog) :is(select,.edi-select-trigger){
+  box-sizing:border-box;min-width:0;max-width:100%;min-height:2.625rem;padding:.55rem 2.25rem .55rem .8rem;
+  background-color:var(--myid-control-surface);color:var(--myid-control-ink);border:1px solid var(--myid-control-line);
+  border-radius:var(--edi-control-radius,12px);font:600 .875rem/1.4 'DM Sans',sans-serif;
+  transition:background-color var(--interaction-speed) var(--interaction-curve),border-color var(--interaction-speed) var(--interaction-curve);
+}
+:is(.myedi-portal,.edi-dialog) :is(select,.edi-select-trigger):hover{background-color:var(--myid-control-hover);border-color:var(--myid-brand,var(--myid-control-line))}
+:is(.myedi-portal,.edi-dialog) :is(select,.edi-select-trigger):focus-visible{outline:2px solid var(--myid-focus,#a7154d);outline-offset:2px}
+.edi-select{display:inline-grid;position:relative;min-width:0;align-items:stretch}
+.edi-select select[data-custom-select]{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0;pointer-events:none}
+.edi-select-trigger{position:relative;width:100%;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.edi-select-trigger::after{content:'';position:absolute;right:.95rem;top:calc(50% - .35rem);width:.46rem;height:.46rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.edi-select-menu{position:fixed;inset:auto;margin:0;padding:.25rem;border:1px solid var(--myid-control-line);border-radius:12px;background:var(--myid-control-surface);color:var(--myid-control-ink);box-shadow:0 14px 34px #20131f30;overflow:auto}
+.edi-select-menu button{width:100%;text-align:start;display:block;padding:.55rem .7rem;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:600 .875rem/1.4 'DM Sans',sans-serif}
+.edi-select-menu button:disabled{opacity:.45;cursor:default}
+.edi-select-menu button:is(:hover,:focus-visible){outline:none;background:var(--myid-control-hover)}
+.edi-select-menu button[aria-selected=true]{background:var(--myid-control-selected)}
+@supports(appearance:base-select){
+  :is(.myedi-portal,.edi-dialog) select:not([multiple]):not([size]){appearance:base-select;background-image:none;padding-inline-end:.8rem}
+  :is(.myedi-portal,.edi-dialog) select:not([multiple]):not([size])::picker(select){
+    appearance:base-select;margin-block:.25rem;padding:.25rem;border:1px solid var(--myid-control-line);border-radius:12px;
+    background:var(--myid-control-surface);color:var(--myid-control-ink);box-shadow:0 14px 34px #20131f30;max-height:min(52vh,19rem);
+  }
+  :is(.myedi-portal,.edi-dialog) select:not([multiple]):not([size]) option{padding:.55rem .7rem;border-radius:8px;min-width:0}
+  :is(.myedi-portal,.edi-dialog) select:not([multiple]):not([size]) option:checked{background-color:var(--myid-control-selected)}
+  :is(.myedi-portal,.edi-dialog) select:not([multiple]):not([size]) option:is(:hover,:focus-visible){background-color:var(--myid-control-hover)}
+}
+.myedi-portal .edi-resource{background:var(--myid-surface);border-color:var(--myid-line);transition:translate var(--interaction-speed) var(--interaction-curve),border-color var(--interaction-speed),box-shadow var(--interaction-speed)}
+.myedi-portal .edi-resource-art{background:var(--myid-soft);overflow:hidden}
+.myedi-portal .edi-resource-art iframe{width:100%;height:100%;border:0;pointer-events:none;background:var(--myid-surface)}
+.myedi-portal .edi-resource h3{color:var(--myid-ink);font-size:.9rem}
+.myedi-portal .edi-resource-meta>span{color:var(--myid-muted)}
+.myedi-portal .edi-resource-actions .edi-text-btn{min-height:2rem;font-size:.78rem}
+.myedi-portal .edi-course-tile{background:var(--myid-surface);border-color:var(--myid-line)}
+.myedi-portal .edi-course-body{color:var(--myid-ink)}
+.myedi-portal .edi-course-body .edi-meta,.myedi-portal .edi-course-body .edi-enrollment{color:var(--myid-muted)}
+.myedi-portal .edi-next-live .edi-btn.primary{background:#fff5f9;border-color:#fff5f9;color:#800a31}
+.myedi-portal .edi-next-live .edi-btn.primary:hover{background:#fff;border-color:#fff}
+.myedi-portal .edi-next-live .edi-btn:not(.primary){background:#fff2;border-color:#fff5;color:white}
+.myedi-portal .edi-next-live .edi-btn:not(.primary):hover{background:#fff4}
+.myedi-portal .edi-next-live .edi-empty p{color:#fff3f7}
+@media(hover:hover) and (pointer:fine){
+  .myedi-portal .edi-resource:hover{translate:0 -2px;border-color:var(--myid-brand);box-shadow:0 6px 18px #38203417}
+}
+html[data-motion=off] .myedi-portal .edi-resource{translate:none;transition:background-color var(--interaction-speed),border-color var(--interaction-speed)}
+@media(prefers-reduced-motion:reduce){.myedi-portal .edi-resource{translate:none;transition:none}}
+
+/* Shared overview panels retain the same surface treatment across roles. */
+.myedi-portal{--widget-gradient:linear-gradient(120deg,var(--myid-soft),var(--myid-surface) 62%)}
+.myedi-portal .edi-widget-board>.edi-panel,.myedi-portal .edi-widget-slot>.edi-panel{background-image:var(--widget-gradient)}
+.myedi-portal .edi-widget-board .edi-next-live{background-image:var(--widget-gradient),linear-gradient(#8c1039,#8c1039);--widget-gradient:linear-gradient(120deg,#bc2459,#830828 62%)}
+.color-green{background:linear-gradient(120deg,#145c4c,#277d62);color:#fff}
+.edi-widget-slot{position:relative;min-width:0;align-self:start}
+.edi-widget-slot>:first-child{min-height:var(--edi-widget-min-height,0px)}
+.edi-widget-slot>.edi-widget-resize{display:none;position:absolute;z-index:4;padding:0;border:0;background:transparent;touch-action:none}
+[data-editing-widgets=true] .edi-widget-slot>.edi-widget-resize{display:block}
+.edi-widget-slot>.edi-widget-resize:is(:hover,:focus-visible){background:color-mix(in srgb,var(--myid-brand) 20%,transparent);border-radius:10px}
+.edi-widget-resize[data-widget-resize=n],.edi-widget-resize[data-widget-resize=s]{left:10px;right:calc(var(--edi-widget-gap,0px) + 10px);height:12px;cursor:ns-resize}
+.edi-widget-resize[data-widget-resize=n]{top:0}
+.edi-widget-resize[data-widget-resize=s]{bottom:0}
+.edi-widget-resize[data-widget-resize=e],.edi-widget-resize[data-widget-resize=w]{top:12px;bottom:12px;width:12px;cursor:ew-resize}
+.edi-widget-resize[data-widget-resize=w]{left:0}
+.edi-widget-resize[data-widget-resize=e]{right:var(--edi-widget-gap,0px)}
+.edi-widget-resize[data-widget-resize=se]{right:var(--edi-widget-gap,0px);bottom:0;width:18px;height:18px;cursor:nwse-resize;z-index:5}
+@media(max-width:609px){.edi-widget-resize:is([data-widget-resize=w],[data-widget-resize=e]){display:none!important}.edi-widget-resize[data-widget-resize=se]{cursor:ns-resize}}
+
+.myedi-portal .edi-heading-sticky h1{font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.25;margin:0}
+.myedi-portal .edi-heading-sticky{margin-block-end:1rem}
+.myedi-portal .edi-account-pane{display:grid;gap:.85rem;max-inline-size:54rem;align-items:start}
+.myedi-portal .edi-account-pane .edi-panel{margin:0;padding:clamp(.9rem,2vw,1.25rem)}
+.myedi-portal .edi-account-pane .edi-panel-heading{margin-block-end:.65rem}
+.myedi-portal .edi-account-pane .edi-settings-form{max-width:none}
+.myedi-portal .edi-account-pane :is(select,input):not([type=file]){max-inline-size:31rem}
+.myedi-portal .edi-account-security{display:grid;padding:.6rem .8rem;border:1px solid var(--myid-line);border-radius:var(--edi-control-radius,12px)}
+.myedi-portal .edi-account-security summary{cursor:pointer;font-weight:650}
+.myedi-portal .edi-account-security label{margin-block:.6rem}
+.myedi-portal .edi-resource-art{position:relative}
+.myedi-portal .edi-resource-art .edi-pdf-cover{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;background:var(--myid-soft);padding:.55rem;pointer-events:none}
+.myedi-portal .edi-resource-art .edi-pdf-cover[hidden]{display:block;visibility:hidden}
+
+/* Cards use one highlight without changing their hit area. */
+.myedi-portal :is(.edi-panel,.edi-course-tile,.edi-resource,.academy-task,.edi-stat,.academy-course-card){
+  transition:border-color var(--interaction-speed) var(--interaction-curve),box-shadow var(--interaction-speed) var(--interaction-curve),background-color var(--interaction-speed) var(--interaction-curve)
+}
+@media(hover:hover){
+  .myedi-portal :is(.edi-panel,.edi-course-tile,.edi-resource,.academy-task,.edi-stat,.academy-course-card):hover{
+    border-color:color-mix(in srgb,var(--myid-brand) 35%,var(--myid-line));
+    box-shadow:0 5px 20px color-mix(in srgb,var(--myid-brand) 12%,transparent)
+  }
+}
+.myedi-portal :is(.edi-panel,.edi-course-tile,.edi-resource,.academy-task,.edi-stat,.academy-course-card):focus-within{
+  border-color:color-mix(in srgb,var(--myid-brand) 45%,var(--myid-line))
+}
+html[data-motion=off] .myedi-portal :is(.edi-panel,.edi-course-tile,.edi-resource,.academy-task,.edi-stat,.academy-course-card){transition:none}
+@media(prefers-reduced-motion:reduce){.myedi-portal :is(.edi-panel,.edi-course-tile,.edi-resource,.academy-task,.edi-stat,.academy-course-card){transition:none!important}}
+
+/* Keep hit targets fixed while their artwork, shadows and highlights move. */
+:is(.myedi-portal,.edi-dialog) :is(.edi-btn,.edi-icon-btn,.edi-text-btn,.edi-select-trigger,.edi-course-tile,.edi-resource){translate:none!important;scale:1!important}
+:is(.myedi-portal,.edi-dialog) :is(.edi-btn,.academy-btn,.edi-course-tile,.edi-calendar-day):is(:hover,:active){transform:none!important}
+.myedi-portal .edi-widget-slot>:first-child{translate:none!important;scale:1!important}
+.myedi-portal .edi-widget-slot[data-widget-resizing]>:first-child{transition:none!important}
+
+@keyframes myid-menu-enter{
+  from{opacity:0;translate:0 5px}
+  to{opacity:1;translate:0}
+}
+@keyframes myid-check-enter{
+  from{scale:.4;opacity:0}
+  to{scale:1;opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-motion=off]) :is(.myedi-portal,.edi-dialog) :is(button,a,summary,select,textarea,input:not([type=hidden])){
+    transition-property:color,background-color,border-color,box-shadow,outline-offset,filter;
+    transition-duration:var(--interaction-speed);transition-timing-function:var(--interaction-curve)
+  }
+  html:not([data-motion=off]) :is(.myedi-portal,.edi-dialog)
+    :is(button,select,summary,.edi-btn,.edi-icon-btn,.edi-text-btn,.edi-nav a,.edi-account-menu a,.edi-calendar-day):not(:disabled):active{
+    box-shadow:inset 0 2px 7px color-mix(in srgb,currentColor 21%,transparent);
+    filter:brightness(.94);transition-duration:80ms
+  }
+  html:not([data-motion=off]) :is(.myedi-portal,.edi-dialog) :is(select,input,textarea):not(:disabled):focus{
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--myid-focus,#ad245f) 22%,transparent)
+  }
+  html:not([data-motion=off]) :is(.myedi-portal,.edi-dialog)
+    :is(.edi-btn,.edi-icon-btn,.edi-text-btn,.edi-side-profile,.edi-nav a)>:is(svg,span,.edi-avatar){
+    transition:translate var(--interaction-speed) var(--interaction-curve),scale var(--interaction-speed) var(--interaction-curve)
+  }
+  html:not([data-motion=off]) :is(.myedi-portal,.edi-dialog)
+    :is(.edi-btn,.edi-icon-btn,.edi-text-btn,.edi-side-profile,.edi-nav a):not(:disabled):active>:is(svg,span,.edi-avatar){
+    translate:0 1px;scale:.95
+  }
+  html:not([data-motion=off]) :is(.myedi-portal,.edi-dialog) input[type=checkbox]:checked::before{animation:myid-check-enter 160ms var(--interaction-curve) both}
+  html:not([data-motion=off]) :is(.edi-dialog[open],.edi-account-menu:not([hidden]),.edi-overview-picker[open]>.academy-overview-options){
+    animation:myid-menu-enter 160ms var(--interaction-curve) backwards
+  }
+  html:not([data-motion=off]) .edi-select-menu:popover-open{animation:myid-menu-enter 160ms var(--interaction-curve) backwards}
+  html:not([data-motion=off]) .myedi-portal :is(.edi-course-tile,.edi-resource,.edi-widget-slot>:first-child,.edi-overview-widgets .edi-panel,.edi-next-live,.academy-task){
+    transition:background-position 240ms var(--interaction-curve),border-color var(--interaction-speed),box-shadow var(--interaction-speed)
+  }
+  html:not([data-motion=off]) .myedi-portal :is(.edi-widget-slot>:first-child,.edi-overview-widgets .edi-panel,.edi-next-live,.edi-course-cover){
+    background-size:150% 150%;background-position:0 50%;transition:background-position 240ms var(--interaction-curve),box-shadow var(--interaction-speed),border-color var(--interaction-speed)
+  }
+  html:not([data-motion=off]) .myedi-portal :is(.course-cover-icon,.edi-resource-art>:is(img,iframe,.edi-icon),.edi-next-orbit){
+    transition:scale 240ms var(--interaction-curve)
+  }
+  html:not([data-motion=off]) .myedi-portal :is(.edi-widget-slot>:first-child,.edi-overview-widgets .edi-panel,.edi-next-live):active,
+  html:not([data-motion=off]) .myedi-portal .edi-course-tile:active .edi-course-cover{background-position:65% 50%}
+  @media(hover:hover) and (pointer:fine){
+    html:not([data-motion=off]) :is(.myedi-portal,.edi-dialog)
+      :is(button,select,summary,.edi-btn,.edi-icon-btn,.edi-text-btn,.edi-nav a,.edi-account-menu a,.edi-calendar-day):not(:disabled):hover:not(:active){
+      box-shadow:0 3px 9px color-mix(in srgb,var(--myid-focus,#a81148) 18%,transparent),inset 0 0 0 1px color-mix(in srgb,currentColor 13%,transparent)
+    }
+    html:not([data-motion=off]) :is(.myedi-portal,.edi-dialog)
+      :is(.edi-btn,.edi-icon-btn,.edi-text-btn,.edi-side-profile,.edi-nav a):not(:disabled):hover:not(:active)>:is(svg,span,.edi-avatar){
+      translate:0 -1px;scale:1.035
+    }
+    html:not([data-motion=off]) .myedi-portal :is(.edi-course-tile,.edi-resource,.edi-widget-slot>:first-child,.edi-overview-widgets .edi-panel,.academy-task):hover{
+      box-shadow:0 8px 20px color-mix(in srgb,var(--myid-focus) 17%,transparent)
+    }
+    html:not([data-motion=off]) .myedi-portal :is(.edi-widget-slot>:first-child,.edi-overview-widgets .edi-panel,.edi-next-live):hover,
+    html:not([data-motion=off]) .myedi-portal .edi-course-tile:hover .edi-course-cover{background-position:100% 50%}
+    html:not([data-motion=off]) .myedi-portal .edi-course-tile:hover .course-cover-icon,
+    html:not([data-motion=off]) .myedi-portal .edi-resource:hover .edi-resource-art>:is(img,iframe,.edi-icon),
+    html:not([data-motion=off]) .myedi-portal .edi-next-live:hover .edi-next-orbit{scale:1.055}
+  }
+}

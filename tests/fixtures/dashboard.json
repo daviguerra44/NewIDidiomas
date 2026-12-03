@@ -1,0 +1,133 @@
+{
+  "profile": {
+    "name": "Aluno Teste",
+    "email": "aluno@example.test",
+    "phone": "",
+    "avatar": ""
+  },
+  "teachers": [
+    {
+      "id": "teacher-test",
+      "name": "Professora Teste",
+      "email": "",
+      "specialty": "Inglês"
+    }
+  ],
+  "courses": [
+    {
+      "id": "turma",
+      "title": "Advanced 2",
+      "subtitle": "Turma de teste",
+      "enrollment": "TESTE-001",
+      "level": "Advanced 2",
+      "teacher": "Professora Teste",
+      "teacherId": "teacher-test",
+      "status": "Ativa",
+      "language": "Inglês",
+      "schedule": "T/Q 16:30",
+      "days": [
+        2,
+        4
+      ],
+      "time": "16:30",
+      "color": "#a71543",
+      "description": "Dados fictícios.",
+      "scores": [
+        {
+          "label": "Avaliação diária",
+          "value": 8.4
+        },
+        {
+          "label": "Presença",
+          "value": 5.1
+        },
+        {
+          "label": "Teste oral",
+          "value": 9.1
+        },
+        {
+          "label": "Teste escrito",
+          "value": 5.2
+        },
+        {
+          "label": "Comunicação",
+          "value": 7.3
+        },
+        {
+          "label": "Dever de casa",
+          "value": 4.4
+        }
+      ],
+      "officialGrade": 7.31,
+      "comment": "Comentário fictício para testar o boletim.",
+      "favorites": []
+    }
+  ],
+  "materials": [
+    {
+      "id": "ferias",
+      "title": "Inglês nas férias",
+      "type": "pdf",
+      "url": "/materials/ebook-1.pdf",
+      "image": "/assets/ebook-1.png",
+      "courseId": "",
+      "section": "Biblioteca ID",
+      "description": "E-book ID Idiomas",
+      "archived": false
+    },
+    {
+      "id": "estrategias",
+      "title": "7 estratégias para acelerar seu inglês",
+      "type": "pdf",
+      "url": "/materials/ebook-2.pdf",
+      "image": "/assets/ebook-2.png",
+      "courseId": "",
+      "section": "Biblioteca ID",
+      "description": "E-book ID Idiomas",
+      "archived": false
+    },
+    {
+      "id": "entrevista",
+      "title": "Entrevista de emprego",
+      "type": "pdf",
+      "url": "/materials/ebook-4.pdf",
+      "image": "/assets/ebook-3.png",
+      "courseId": "",
+      "section": "Biblioteca ID",
+      "description": "E-book ID Idiomas",
+      "archived": false
+    },
+    {
+      "id": "segredo",
+      "title": "Como falar inglês: o segredo",
+      "type": "pdf",
+      "url": "/materials/ebook-3.pdf",
+      "image": "/assets/ebook-4.png",
+      "courseId": "",
+      "section": "Biblioteca ID",
+      "description": "E-book ID Idiomas",
+      "archived": false
+    },
+    {
+      "id": "practice-test",
+      "title": "Vídeo de teste",
+      "type": "video",
+      "courseId": "",
+      "category": "community"
+    }
+  ],
+  "tasks": [],
+  "completed": [],
+  "favorites": [],
+  "settings": {
+    "weeklyGoal": 3,
+    "showPerformance": true,
+    "showTasks": true,
+    "defaultCourse": "turma",
+    "theme": "system"
+  },
+  "notebooks": [],
+  "lessons": [],
+  "attendance": [],
+  "schemaVersion": 2
+}

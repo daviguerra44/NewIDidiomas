@@ -1,0 +1,1 @@
+ALTER TABLE `academy_courses` ADD `planning_id` text;

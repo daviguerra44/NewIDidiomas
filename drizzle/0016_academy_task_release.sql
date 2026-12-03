@@ -1,0 +1,1 @@
+ALTER TABLE `academy_staff_tasks` ADD `release_at` text;

@@ -1,0 +1,1 @@
+ALTER TABLE `academy_courses` ADD `meeting_url` text;

@@ -1,0 +1,132 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1793566209913,
+      "tag": "0000_bizarre_black_cat",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1793573581436,
+      "tag": "0001_futuristic_lizard",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794687993133,
+      "tag": "0002_tired_zaran",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1794690464554,
+      "tag": "0003_little_wrecking_crew",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1794700800000,
+      "tag": "0004_academic_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795406400000,
+      "tag": "0005_academic_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795557007236,
+      "tag": "0006_academy_calendar",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1795559692173,
+      "tag": "0007_academy_curriculum_revision",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1795560515713,
+      "tag": "0008_planning_course_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795561630686,
+      "tag": "0009_class_planning_binding",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1795566476827,
+      "tag": "0010_academy_student_record",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1795619062894,
+      "tag": "0011_academy_reports_and_calendar",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1795619062895,
+      "tag": "0012_unit_preview",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1795627044125,
+      "tag": "0013_academy_teacher_record",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1795638349287,
+      "tag": "0014_academy_class_meet",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1795708239242,
+      "tag": "0015_academy_access_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1795714450167,
+      "tag": "0016_academy_task_release",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1796250702068,
+      "tag": "0017_academy_auth_hardening",
+      "breakpoints": true
+    }
+  ]
+}

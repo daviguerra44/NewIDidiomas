@@ -1,0 +1,6 @@
+export type AcademicRole='admin'|'teacher'|'student';
+const actions={admin:['users','programs','course-templates','template-archive-challenge','template-archive','courses','enrollments','enrollment-manage','lesson-calendar','lesson-cancel','course-archive-challenge','course-archive','class-standardize','class-planning','class-settings','lessons','materials','template-materials','assignments','grades','report-cards','report-card-publish-class','evaluations','attendance','attendance-bulk','attendance-batch','homework-grades','staff-tasks','staff-task-cancel','terms','grade-settings','profile'],teacher:['grades','report-cards','report-card-publish-class','evaluations','attendance','attendance-bulk','attendance-batch','homework-grades','profile'],student:['submissions','profile']} as const;
+export function canPerform(role:AcademicRole,action:string){return (actions[role] as readonly string[]).includes(action);}
+export const evaluationCriteria=['fluency','pronunciation','vocabulary','grammar','participation','homework'] as const;
+export const gradeCategories=['daily','oral','written','communication','homework','attendance','star_event'] as const;
+export const classDefaults=Object.freeze({durationMinutes:75,room:'ID Vilas',startTime:'15:20',passingGrade:7,lessonCount:35});
