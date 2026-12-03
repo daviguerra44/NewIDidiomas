@@ -14,8 +14,8 @@ O GitHub versiona o projeto e roda a verificação automática. O Worker executa
    npx wrangler deploy --config dist/server/wrangler.deploy.json
    ```
 
-5. Cadastre os segredos pelo painel do Worker ou pelo Wrangler. Use `npx wrangler secret put ACADEMY_SESSION_KEY --config dist/server/wrangler.deploy.json` como exemplo. Defina as senhas de demonstração apenas para homologação, conforme o README.
-6. Verifique `/api/myedi/health` e teste login, logout, permissões, matrículas, presença, notas e acesso aos PDFs. Os testes de integração local usam respostas controladas para o MyID legado.
+5. Cadastre os segredos pelo painel do Worker ou pelo Wrangler. Use `npx wrangler secret put ACADEMY_SESSION_KEY --config dist/server/wrangler.deploy.json` como exemplo. Defina as senhas de demonstração apenas para homologação, conforme o [guia de desenvolvimento](development.md).
+6. Verifique `/api/myid/health` e teste login, logout, permissões, matrículas, presença, notas e acesso aos PDFs. Os testes de integração local usam respostas controladas para o MyID legado.
 
 Em produção, use contas individuais já provisionadas. Preserve a chave antiga onde necessário para ler registros cifrados e manter as associações do legado. Se a ponte com o legado for utilizada, configure `MYID_ORIGIN`, `MYID_SESSION_KEY`, o transporte autorizado e a confirmação `MYID_CONNECTION_VERIFIED` após validá-lo no novo ambiente. Deixe o Google OAuth desativado até configurar os próprios segredos e o endereço de retorno para o domínio.
 

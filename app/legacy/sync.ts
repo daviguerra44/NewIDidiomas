@@ -353,8 +353,8 @@ async function importFile(config:ReturnType<typeof configuration>,session:Sessio
   const baseName=(job.name||'Material.pdf').replace(/[\r\n"\\]/g,'_').slice(0,120),name=/\.pdf$/i.test(baseName)?baseName:baseName+'.pdf';
   await config.bucket.put(key,bytes,{httpMetadata:{contentType:'application/pdf'},customMetadata:{name}});
  }else session.reused=(session.reused||0)+1;
- await saveFileRecord(session,enrollment,job,id,'/api/myedi/files/'+id);
- session.imported++;return {url:'/api/myedi/files/'+id,title:job.name||'Material da aula'};
+ await saveFileRecord(session,enrollment,job,id,'/api/myid/files/'+id);
+ session.imported++;return {url:'/api/myid/files/'+id,title:job.name||'Material da aula'};
 }
 function mergeLesson(s: MyIDState,enrollment:Enrollment,job:Job){
  const lesson=job.lesson!;const item={id:job.lessonKey!,courseId:courseId(s,enrollment),title:lesson.title,unit:lesson.unit,sequence:lesson.sequence,lessonNumber:lesson.lessonNumber,sourceLabel:lesson.sourceLabel,sourceUnit:lesson.sourceUnit,date:'',description:'',materialIds:[],source:'myid',syncedAt:now(),archived:false};

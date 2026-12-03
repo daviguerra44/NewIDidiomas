@@ -188,7 +188,7 @@
      event.preventDefault();if(button.disabled||!input.files?.[0])return;
      status.textContent='';button.disabled=true;button.setAttribute('aria-busy','true');
      try{
-       const response=await fetch('/api/academy/avatar',{method:'POST',credentials:'same-origin',body:new FormData(form)});
+       const response=await fetch('/api/myid/academy/avatar',{method:'POST',credentials:'same-origin',body:new FormData(form)});
        const result=await response.json();if(!response.ok)throw new Error(result.error||'Não foi possível salvar a foto.');
        if(!form.isConnected)return;
        onSaved(result.avatar);input.value='';toast('Foto atualizada.','complete');
@@ -207,7 +207,7 @@
  async function renderPdfCover(canvas){
    if(!canvas.isConnected)return;
    const url=new URL(canvas.dataset.pdfCover,location.origin);
-   if(url.origin!==location.origin||!/^\/(?:api\/academy\/(?:file|template-file)\/|materials\/)/.test(url.pathname))return;
+   if(url.origin!==location.origin||!/^\/(?:api\/(?:myid\/)?academy\/(?:file|template-file)\/|materials\/)/.test(url.pathname))return;
    const pdfjs=await (pdfModule??=import('/myid-pdf/pdf.min.mjs'));
    pdfjs.GlobalWorkerOptions.workerSrc='/myid-pdf/pdf.worker.min.mjs';
    const documentTask=pdfjs.getDocument({url:url.href,disableStream:true,disableAutoFetch:true,isEvalSupported:false});

@@ -34,11 +34,13 @@ yarn-error.log*
 # Local environment and keys
 .env*
 .dev.vars*
+!.dev.vars.example
 *.pem
 
 # Checkout-local tool state
 /.wrangler/
 /.sites-runtime/
+/.code-review-graph/
 
 # Workspace scaffolding and publication archives
 /.agents/

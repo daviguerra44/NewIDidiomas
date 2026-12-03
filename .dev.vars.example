@@ -1,0 +1,8 @@
+# Copie para .dev.vars e substitua pelos seus valores de desenvolvimento.
+ACADEMY_SESSION_KEY=
+ACADEMY_ADMIN_PASSWORD=
+ACADEMY_TEACHER_PASSWORD=
+ACADEMY_STUDENT_PASSWORD=
+
+# Preencha apenas se o endereço HTTPS da prévia for diferente do padrão do Codespaces.
+# MYID_CODESPACES_ORIGIN=https://seu-codespace-8787.app.github.dev

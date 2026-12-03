@@ -2,17 +2,27 @@ import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
-// The local launcher supplies the exact public preview origin independently of the proxy.
-function codespacesRequest(request: Request, previewOrigin?: string) {
-  if (!previewOrigin || request.headers.get('origin') !== previewOrigin) return request;
+function requestForMyID(request: Request, previewOrigin?: string) {
   const url = new URL(request.url);
-  const preview = new URL(previewOrigin);
-  if (url.origin === preview.origin) return request;
+  const original = url.href;
 
-  url.protocol = preview.protocol;
-  url.hostname = preview.hostname;
-  url.port = preview.port;
-  return new Request(url, request);
+  // Older dashboards and saved file links still use these paths.
+  if (/^\/api\/myedi(?:\/|$)/.test(url.pathname)) {
+    url.pathname = url.pathname.replace('/api/myedi', '/api/myid');
+  } else if (/^\/api\/academy(?:\/|$)/.test(url.pathname)) {
+    url.pathname = '/api/myid' + url.pathname.slice('/api'.length);
+  } else if (url.pathname === '/academico') {
+    url.pathname = '/my-id';
+  }
+
+  // Codespaces can forward the public HTTPS address to an internal URL.
+  if (previewOrigin && request.headers.get('origin') === previewOrigin && url.origin !== previewOrigin) {
+    const preview = new URL(previewOrigin);
+    url.protocol = preview.protocol;
+    url.hostname = preview.hostname;
+    url.port = preview.port;
+  }
+  return url.href === original ? request : new Request(url, request);
 }
 
 const worker = {
@@ -36,7 +46,7 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(codespacesRequest(request, env.MYID_CODESPACES_ORIGIN), env, ctx));
+    return runWithConnectorBinding(binding, () => handler.fetch(requestForMyID(request, env.MYID_CODESPACES_ORIGIN), env, ctx));
   },
 };
 

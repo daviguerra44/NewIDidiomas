@@ -10,7 +10,7 @@
     "dev": "node scripts/run-framework.mjs dev",
     "build": "node scripts/run-framework.mjs build",
     "start": "node scripts/start-local.mjs",
-    "test": "node scripts/test-myid.mjs",
+    "test": "node --test --test-concurrency=2",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",

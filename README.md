@@ -1,43 +1,38 @@
-# ID Idiomas / MyID
+# ID Idiomas e MyID
 
-Site institucional e plataforma acadêmica em Vinext, com Cloudflare D1 para dados e R2 para arquivos. O MyID tem sessões próprias e áreas de aluno, professor e administrador. A conexão com o portal legado é opcional.
+Site institucional do ID Idiomas e plataforma acadêmica para alunos, professores e administração.
 
-Este repositório parte da versão 91 publicada. Contém código, migrações, testes e os recursos públicos do site.
+## O produto
 
-## Rodar no computador
+O site institucional apresenta a escola, a metodologia, os cursos, os materiais públicos e os canais de atendimento. No MyID, a experiência varia conforme o perfil.
 
-Use a versão do Node.js indicada em `.nvmrc`. No GitHub Codespaces, execute `nvm install && nvm use` no terminal antes de instalar as dependências. No diretório do projeto:
-
-```sh
-npm ci
-npm run build
-npm run db:local
-npm start
-```
-
-Abra http://127.0.0.1:8787. Para testar as contas acadêmicas, crie o arquivo `.dev.vars` na raiz antes de iniciar. Use valores exclusivos para desenvolvimento:
-
-```dotenv
-ACADEMY_SESSION_KEY=SUBSTITUA_POR_CHAVE_ALEATORIA_COM_32_CARACTERES_OU_MAIS
-ACADEMY_ADMIN_PASSWORD=SUBSTITUA_POR_UMA_SENHA_LOCAL
-ACADEMY_TEACHER_PASSWORD=SUBSTITUA_POR_OUTRA_SENHA_LOCAL
-ACADEMY_STUDENT_PASSWORD=SUBSTITUA_POR_OUTRA_SENHA_LOCAL
-```
-
-Com os valores acima configurados, entre com `admin@ididiomas.demo`, `professor@ididiomas.demo` ou `aluno@ididiomas.demo` e a senha correspondente. O primeiro login dessas contas inicializa a amostra acadêmica no D1 local. Para regenerar o build após uma edição, rode `npm run build`. Use `npm run check` para tipos e testes e `npm run lint` para a análise estática.
-
-### Origem no GitHub Codespaces
-
-Abra a porta 8787 em uma aba própria pelo painel **Ports**. Se você usa outro endereço para abrir a prévia, adicione `MYID_CODESPACES_ORIGIN` ao arquivo `.dev.vars` com o endereço HTTPS até o fim do domínio, sem barra nem caminho. Reinicie o servidor após salvar.
-
-## Estrutura
-
-| Caminho | Conteúdo |
+| Perfil | O que faz |
 | --- | --- |
-| `site/` e `public/` | Página institucional, scripts, estilos e MyID |
-| `app/api/` e `app/academic/` | Rotas e regras acadêmicas |
-| `app/legacy/` | Integração autorizada com o MyID original |
-| `db/` e `drizzle/` | Esquema e migrações SQL |
-| `tests/fixtures/` | Amostras de teste |
+| Aluno | Acompanha turmas, calendário, presença, boletins, avaliações e biblioteca. |
+| Professor | Consulta as turmas atribuídas, registra presença, lança notas e publica boletins e avaliações. |
+| Administração | Planeja o semestre, organiza cursos e turmas, cadastra usuários, gerencia matrículas e distribui materiais. |
 
-Consulte o [guia de hospedagem e migração](docs/github-cloudflare.md) e a [documentação técnica](docs/myid-maintenance.md).
+Um **curso** reúne o plano pedagógico e os materiais-base. Uma **turma** coloca esse plano em um calendário com professor e alunos. Matrículas ligam os alunos à turma e organizam os registros de presença e avaliação.
+
+O MyID novo guarda seus próprios dados e sessões. A conexão opcional com o MyID original permite consultar registros da conta autorizada, com sessão separada.
+
+## Como o sistema é organizado
+
+| Pasta | Responsabilidade |
+| --- | --- |
+| `site/` e `public/` | Página institucional, interfaces do MyID, imagens e materiais públicos |
+| `app/academy/` | Regras acadêmicas e acesso a turmas, matrículas, aulas e notas |
+| `app/api/myid/` | API do MyID, incluindo o módulo acadêmico |
+| `app/legacy/` | Integração com o MyID original |
+| `db/` e `drizzle/` | Esquema e migrações do banco |
+| `worker/` | Execução no Cloudflare Workers |
+| `tests/` | Testes de domínio, integração e interface |
+
+O projeto usa TypeScript e Vinext. O Worker serve a interface e a API, o D1 guarda os registros e o R2 armazena os arquivos protegidos.
+
+## Documentação
+
+- [Desenvolvimento e GitHub Codespaces](docs/development.md)
+- [Modelo e regras acadêmicas](docs/academic-model.md)
+- [Arquitetura e contratos da API](docs/myid-maintenance.md)
+- [Hospedagem e migração](docs/github-cloudflare.md)

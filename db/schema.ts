@@ -17,7 +17,7 @@ export const academyAudit = sqliteTable('academy_audit', {
   action: text('action').notNull(),
   occurredAt: text('occurred_at').notNull(),
 }, table => [index('academy_audit_date_idx').on(table.occurredAt)]);
-export const myediState = sqliteTable('myedi_state', {
+export const myidState = sqliteTable('myedi_state', {
   ownerId: text('owner_id').primaryKey(),
   document: text('document').notNull(),
   revision: integer('revision').notNull().default(0),

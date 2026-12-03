@@ -29,7 +29,7 @@ function enter(changed=false){const dialog=get('#login-dialog');if(dialog.hasAtt
 async function open(force=false){
  if(busy)return;const ticket=++generation;clearPassword();loginView();
  if(loginMode!=='official'){
-  try{const r=await fetch('/api/academy/auth',{credentials:'same-origin'}),s=await r.json();if(s.user&&!force){loginMode=s.user.role;globalThis.sessionStorage?.setItem('myid-login-mode',loginMode);location.assign('/#/my-id');return}}catch{}
+  try{const r=await fetch('/api/myid/academy/auth',{credentials:'same-origin'}),s=await r.json();if(s.user&&!force){loginMode=s.user.role;globalThis.sessionStorage?.setItem('myid-login-mode',loginMode);location.assign('/#/my-id');return}}catch{}
   if(!get('#login-dialog').hasAttribute('open'))get('#login-dialog').showModal();return;
  }
  try{const status=await request();if(ticket!==generation)return;if(status.connected&&!force){enter();return;}if(!status.configured)message(unavailableOriginal,true);}
@@ -43,7 +43,7 @@ function init(){
  selector.onchange=()=>{loginMode=selector.value;globalThis.sessionStorage?.setItem('myid-login-mode',loginMode);try{localStorage.setItem('myid-preferred-access',loginMode);}catch{}clearPassword();message('');get('#myid-forgot').hidden=loginMode!=='official';};
  form.onsubmit=async event=>{event.preventDefault();if(busy)return;const username=get('#myid-entry-username').value.trim(),password=get('#myid-entry-password').value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)||!password){message('Informe seu e-mail e sua senha.',true);return;}
   const ticket=generation,button=get('#myid-entry-submit');busy=true;button.disabled=true;button.textContent='Entrando…';message('');
-  try{if(loginMode!=='official'){const r=await fetch('/api/academy/auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})}),data=await readReply(r);if(!r.ok)throw new Error(data.error||'Não foi possível entrar.');if(!['admin','teacher','student'].includes(data.user?.role))throw new Error('O servidor não confirmou a sessão do MyID.');loginMode=data.user.role;globalThis.sessionStorage?.setItem('myid-login-mode',loginMode);location.assign('/#/my-id');location.reload();return;}const status=await request();if(!status.configured)throw new Error(unavailableOriginal);await request('connect',{username,password});if(ticket===generation&&dialog.hasAttribute('open'))enter(true);}
+  try{if(loginMode!=='official'){const r=await fetch('/api/myid/academy/auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})}),data=await readReply(r);if(!r.ok)throw new Error(data.error||'Não foi possível entrar.');if(!['admin','teacher','student'].includes(data.user?.role))throw new Error('O servidor não confirmou a sessão do MyID.');loginMode=data.user.role;globalThis.sessionStorage?.setItem('myid-login-mode',loginMode);location.assign('/#/my-id');location.reload();return;}const status=await request();if(!status.configured)throw new Error(unavailableOriginal);await request('connect',{username,password});if(ticket===generation&&dialog.hasAttribute('open'))enter(true);}
   catch(error){if(ticket===generation)message(error.message,true);}
   finally{busy=false;clearPassword();button.disabled=false;button.textContent='Entrar';}
  };

@@ -1,12 +1,14 @@
 # MyID · Auditoria, contratos HTTP e integração de um novo integrante
 
+Este documento registra os resultados da auditoria na versão analisada. Para os contratos em uso, consulte [Arquitetura e API do MyID](myid-maintenance.md).
+
 2 de dezembro de 2026 · Referência técnica v89, commit `0487e75c1c3ec839c79425786b5a032a6d460dde`.
 
 ## Atualização após a correção
 
 - O Acadêmico agora guarda um identificador de sessão revogável no servidor. Sair invalida a sessão atual. Alterar e-mail ou senha invalida as sessões da conta. A nova sessão expira em um dia para administração e sete dias para professor e aluno. O limite de tentativas cobre entrada e confirmação de credenciais.
 - A trilha acadêmica registra alteração de credenciais e publicação de boletins com autor e horário, sem guardar notas, senhas ou cookies.
-- A entrada carrega o painel do estudante sob demanda. A Visão geral da equipe usa `GET /api/academy/data?scope=overview`, que adia as aulas-modelo até a primeira navegação interna. Salvar rascunhos de boletim e Evaluation atualiza o registro no painel.
+- A entrada carrega o painel do estudante sob demanda. A Visão geral da equipe usa `GET /api/myid/academy/data?scope=overview`, que adia as aulas-modelo até a primeira navegação interna. Salvar rascunhos de boletim e Evaluation atualiza o registro no painel.
 - A imagem da metodologia caiu de 634.071 para 61.652 bytes. Criação de turma oferece atalhos de Planejamento e cadastro de professor. A edição permite mudar horários futuros, preservando aulas já realizadas ou com presença registrada. O calendário acadêmico do aluno atualiza ao abrir e ao retomar a aba.
 - A confirmação de transporte e permissões no MyID original depende do ambiente autorizado do mantenedor. A API legada mantém a configuração existente. Medição em larga escala e auditoria com leitor de tela continuam como validações separadas.
 
@@ -14,10 +16,10 @@
 
 | Prioridade | Evidência | Próxima mudança e como verificar |
 | --- | --- | --- |
-| Alta · sessão acadêmica | O token do Acadêmico é assinado, expira em 30 dias e consulta a conta ativa no banco. O logout remove o cookie no navegador. O código de logout e de troca de credenciais não mantém revogação individual de sessão no servidor. | Adotar sessões revogáveis, prazo adequado ao perfil e encerramento das sessões após troca de credenciais ou desligamento. Validar em ambiente local que o encerramento invalida uma sessão já emitida. [Autenticação acadêmica](../app/academy.ts) |
+| Alta · sessão acadêmica | O token do Acadêmico é assinado, expira em 30 dias e consulta a conta ativa no banco. O logout remove o cookie no navegador. O código de logout e de troca de credenciais não mantém revogação individual de sessão no servidor. | Adotar sessões revogáveis, prazo adequado ao perfil e encerramento das sessões após troca de credenciais ou desligamento. Validar em ambiente local que o encerramento invalida uma sessão já emitida. [Autenticação acadêmica](../app/academy/index.ts) |
 | Alta · login e auditoria | O fluxo legado chama um limitador no app antes do login e da recuperação. O handler do Acadêmico não chama limitador próprio. Pode haver proteção no provedor, fora do código auditado. | Medir e limitar tentativas do login e da reautenticação acadêmica. Registrar ações administrativas sensíveis com autor, operação, horário e resultado. Usar dados fictícios nos testes e excluir credenciais e conteúdo de fichas dos registros de auditoria. |
 | Alta · transporte original | O adaptador aceita um transporte HTTPS separado e tem uma opção explícita para permitir HTTP legado. O estado desse ajuste em produção não foi verificado. | Antes de delegar qualquer operação real, confirmar o transporte ponta a ponta. Manter o cadastro de testes e a integração legada de homologação isolados da produção. [Configuração da integração](../app/legacy/sync.ts) |
-| Alta · carregamento administrativo | Com uma turma fictícia, `GET /api/academy/data` enviou 79.638 bytes para admin. A resposta inclui catálogo, aulas-modelo, turmas, matrículas e outras coleções. A consulta principal já usa D1 em lote. | Carregar resumo e pendências primeiro. Carregar fichas, listas extensas e planos por contexto. Manter o contrato agregado durante a migração e comparar tamanho, TTFB e tempo até o primeiro controle navegável em três volumes de dados. [Carregamento acadêmico](../app/academy.ts) |
+| Alta · carregamento administrativo | Com uma turma fictícia, `GET /api/myid/academy/data` enviou 79.638 bytes para admin. A resposta inclui catálogo, aulas-modelo, turmas, matrículas e outras coleções. A consulta principal já usa D1 em lote. | Carregar resumo e pendências primeiro. Carregar fichas, listas extensas e planos por contexto. Manter o contrato agregado durante a migração e comparar tamanho, TTFB e tempo até o primeiro controle navegável em três volumes de dados. [Carregamento acadêmico](../app/academy/index.ts) |
 | Média · página pública | A imagem PNG da metodologia tem 634.071 bytes, cerca de 87 vezes o HTML comprimido da amostra. A página pública referencia scripts do painel diretamente, enquanto o painel de equipe já é carregado sob demanda. | Gerar variantes WebP ou AVIF com dimensões adequadas, conferir a imagem em celular e carregar JS exclusivo do MyID quando alguém abrir o portal. Medir antes e depois com cache frio e um perfil de rede móvel. [HTML público](../site/index.html) · [Entrada do portal](../public/integrated.js) |
 | Média · interação e renderização | Alguns salvamentos de formulários chamam `load(true)`, que recarrega o estado agregado. A biblioteca usa capa em canvas gerada sob demanda e arquivos R2 com leitura por faixa quando disponível. | Atualizar apenas o registro e os painéis derivados após gravar. Reservar recargas globais a mudanças com impacto transversal. Medir presença, publicação e abertura de PDF em uma turma grande. Para a biblioteca, acompanhar bytes reais e usar miniaturas armazenadas para materiais de uso frequente se a renderização sob demanda ficar cara. |
 | Média · qualidade do código | TypeScript e testes passaram. O lint terminou com 87 erros e 765 avisos no projeto. O dispatcher acadêmico reúne as ações em um único arquivo e parte da navegação está em renderizadores extensos. | Reduzir a dívida por módulo tocado. Extrair handlers por domínio conforme surgirem mudanças com teste de regressão. Preservar as URLs e o estado da sessão. |
@@ -33,9 +35,9 @@ Amostras individuais de GET público com compressão habilitada. TTFB é o tempo
 | `dashboard.js?v=89` | 200 | 177 ms | 24.669 |
 | `academy.js?v=89` | 200 | 163 ms | 49.642 |
 | Imagem da metodologia | 200 | 176 ms | 634.071 |
-| `/api/myedi/health` | 200 | 606 ms | 59 |
+| `/api/myid/health` | 200 | 606 ms | 59 |
 
-Na execução local com dados fictícios, o login dos três perfis retornou 200. `GET /api/academy/data` devolveu 79.638 bytes em 101 ms para administrador, 4.110 em 26 ms para professor e 2.405 em 15 ms para aluno. O `student-state` entregou 1.783 bytes em 19 ms ao aluno e retornou 403 para os outros papéis. São observações com poucas entidades e não estimam escala de produção. Em produção, os GETs sem sessão a `/api/academy/data`, `/api/academy/student-state` e `/api/myedi/data` retornaram 401.
+Na execução local com dados fictícios, o login dos três perfis retornou 200. `GET /api/myid/academy/data` devolveu 79.638 bytes em 101 ms para administrador, 4.110 em 26 ms para professor e 2.405 em 15 ms para aluno. O `student-state` entregou 1.783 bytes em 19 ms ao aluno e retornou 403 para os outros papéis. São observações com poucas entidades e não estimam escala de produção. Em produção, os GETs sem sessão a `/api/myid/academy/data`, `/api/myid/academy/student-state` e `/api/myid/data` retornaram 401.
 
 ## 2. Lógica de UX por perfil
 
@@ -63,7 +65,7 @@ Erros JSON normalmente têm `error` e, no adaptador, podem ter `code`. Em downlo
 
 ## 4. Inventário HTTP do Acadêmico
 
-Os caminhos abaixo usam o prefixo `/api/academy`. A fonte dos campos e regras de cada operação é o [dispatcher](../app/api/academy/%5B...resource%5D/route.ts) e a [política de papéis](../app/academic/policy.ts).
+Os caminhos abaixo usam o prefixo `/api/myid/academy`. A fonte dos campos e regras de cada operação é o [dispatcher](../app/api/myid/academy/%5B...resource%5D/route.ts) e a [política de papéis](../app/academy/policy.ts).
 
 | Método e caminho | Papel e contrato |
 | --- | --- |
@@ -105,9 +107,9 @@ Os caminhos abaixo usam o prefixo `/api/academy`. A fonte dos campos e regras de
 | `GET/POST /api/myid/google` · `GET /api/myid/google/callback` | Status e OAuth opcional. Ações `login`, `link` e `unlink`. O callback finaliza o fluxo e retorna um redirecionamento. Depende de configuração. |
 | `GET/PUT /api/myid/admin` · `POST /api/myid/admin/files` · `GET /api/myid/admin/files/{id}` | Catálogo administrativo local e arquivos, restritos à conta legada autorizada para administrar. |
 | `GET/PUT /api/myid/admin/original` | GET entrega visão somente de leitura do catálogo observado. PUT retorna `409 ORIGINAL_WRITE_UNVERIFIED` para a conta autorizada. |
-| `GET/PUT /api/myedi/data` | Estado da conta conectada e preferências graváveis com controle de revisão. Notas e matrículas oficiais são controladas pelo adaptador. |
-| `GET /api/myedi/files/{id}` · `POST /api/myedi/files` | GET entrega arquivo associado à conta, quando cadastrado. O upload genérico está desativado. |
-| `GET /api/myedi/health` · `GET /api/myid/demo` | Health verifica acesso básico ao esquema do D1 e presença do binding de arquivos. Demo foi desativada e devolve 410. |
+| `GET/PUT /api/myid/data` | Estado da conta conectada e preferências graváveis com controle de revisão. Notas e matrículas oficiais são controladas pelo adaptador. |
+| `GET /api/myid/files/{id}` · `POST /api/myid/files` | GET entrega arquivo associado à conta, quando cadastrado. O upload genérico está desativado. |
+| `GET /api/myid/health` · `GET /api/myid/demo` | Health verifica acesso básico ao esquema do D1 e presença do binding de arquivos. Demo foi desativada e devolve 410. |
 
 ## 6. Entrada do novo integrante e uso manual
 
@@ -129,15 +131,15 @@ $testBody = @{
   password = $testUser.GetNetworkCredential().Password
 } | ConvertTo-Json
 
-Invoke-RestMethod -Method Post -Uri "$myIdBase/api/academy/auth" `
+Invoke-RestMethod -Method Post -Uri "$myIdBase/api/myid/academy/auth" `
   -ContentType 'application/json' -Headers @{ Origin = $myIdBase } `
   -Body $testBody -SessionVariable myIdSession | Out-Null
 Remove-Variable testBody, testUser
 
-(Invoke-RestMethod "$myIdBase/api/academy/auth" -WebSession $myIdSession).user.role
-(Invoke-RestMethod "$myIdBase/api/academy/student-state" -WebSession $myIdSession).revision
+(Invoke-RestMethod "$myIdBase/api/myid/academy/auth" -WebSession $myIdSession).user.role
+(Invoke-RestMethod "$myIdBase/api/myid/academy/student-state" -WebSession $myIdSession).revision
 
-Invoke-RestMethod -Method Delete -Uri "$myIdBase/api/academy/auth" `
+Invoke-RestMethod -Method Delete -Uri "$myIdBase/api/myid/academy/auth" `
   -Headers @{ Origin = $myIdBase } -WebSession $myIdSession | Out-Null
 Remove-Variable myIdSession
 ```
