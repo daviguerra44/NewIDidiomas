@@ -23,6 +23,11 @@ export const DEMO_ACCOUNTS = {
   student: { id: 'demo-student', email: 'aluno@ididiomas.demo', name: 'Aluno Teste', role: 'student' as const },
 };
 
+function demoAdminEmail() {
+  const value = env.ACADEMY_ADMIN_EMAIL?.trim().toLowerCase();
+  return value || DEMO_ACCOUNTS.admin.email;
+}
+
 export function academyBindings() {
   if (!env.DB) throw new AcademyError('Banco acadêmico indisponível.', 503);
   return { db: env.DB, bucket: env.BUCKET };
@@ -131,7 +136,7 @@ export async function academyLogin(email: string, password: string, secure = tru
   const key = email.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(key)) return academyJson({error:'Informe um e-mail válido.'},400);
   await limitAcademyAuth('login',key,request);
-  const account: {id:string;email:string;name:string;role:AcademyRole}|undefined = Object.values(DEMO_ACCOUNTS).find(item => item.email === key);
+  const account: {id:string;email:string;name:string;role:AcademyRole}|undefined = Object.values(DEMO_ACCOUNTS).find(item => (item.role === 'admin' ? demoAdminEmail() : item.email) === key);
   if(!account){
     const {db}=academyBindings();const row=await db.prepare('SELECT id,email,name,role,password_hash FROM academy_users WHERE email=? AND active=1').bind(key).first<{id:string;email:string;name:string;role:AcademyRole;password_hash:string}>();
     if(!row||!row.password_hash||!await verifyPassword(password,row.password_hash))throw new AcademyError('Usuário ou senha incorretos.',401);
@@ -140,8 +145,17 @@ export async function academyLogin(email: string, password: string, secure = tru
   const expected = account.role === 'admin' ? env.ACADEMY_ADMIN_PASSWORD : account.role === 'teacher' ? env.ACADEMY_TEACHER_PASSWORD : env.ACADEMY_STUDENT_PASSWORD;
   if (!expected) throw new AcademyError('Configure as credenciais do ambiente acadêmico.', 503);
   if (!await safeEqual(password, expected)) throw new AcademyError('Usuário ou senha incorretos.', 401);
+  if (account.role === 'admin') {
+    const {db} = academyBindings();
+    const existing = await db.prepare('SELECT id FROM academy_users WHERE email=? AND id<>?').bind(key,account.id).first();
+    if (existing) throw new AcademyError('O e-mail de teste já pertence a outra conta.',409);
+  }
   await ensureDemoWorkspace();
-  const user: AcademyUser = { id: account.id, email: account.email, name: account.name, role: account.role };
+  if (account.role === 'admin') {
+    const {db} = academyBindings();
+    await db.prepare('UPDATE academy_users SET email=? WHERE id=? AND email<>?').bind(key,account.id,key).run();
+  }
+  const user: AcademyUser = { id: account.id, email: key, name: account.name, role: account.role };
   return issueSession(user,secure);
 }
 
@@ -334,7 +348,7 @@ export async function ensureDemoWorkspace() {
   const now = new Date().toISOString();
   await ensureCourseCatalog(db,now);
   const statements = [
-    db.prepare('INSERT OR IGNORE INTO academy_users(id,email,name,role,active,created_at) VALUES(?,?,?,?,1,?)').bind(DEMO_ACCOUNTS.admin.id,DEMO_ACCOUNTS.admin.email,DEMO_ACCOUNTS.admin.name,'admin',now),
+    db.prepare('INSERT OR IGNORE INTO academy_users(id,email,name,role,active,created_at) VALUES(?,?,?,?,1,?)').bind(DEMO_ACCOUNTS.admin.id,demoAdminEmail(),DEMO_ACCOUNTS.admin.name,'admin',now),
     db.prepare('INSERT OR IGNORE INTO academy_programs(id,title,language,levels,created_at) VALUES(?,?,?,?,?)').bind('english','Inglês','Inglês',JSON.stringify(ENGLISH_LEVELS),now),
     db.prepare('INSERT OR IGNORE INTO academy_users(id,email,name,role,active,created_at) VALUES(?,?,?,?,1,?)').bind(DEMO_ACCOUNTS.teacher.id, DEMO_ACCOUNTS.teacher.email, DEMO_ACCOUNTS.teacher.name, 'teacher', now),
     db.prepare('INSERT OR IGNORE INTO academy_users(id,email,name,role,active,created_at) VALUES(?,?,?,?,1,?)').bind(DEMO_ACCOUNTS.student.id, DEMO_ACCOUNTS.student.email, DEMO_ACCOUNTS.student.name, 'student', now),

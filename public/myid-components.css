@@ -402,3 +402,14 @@ html[data-motion=off] .myid-portal :is(.edi-panel,.edi-course-tile,.edi-resource
     html:not([data-motion=off]) .myid-portal .edi-next-live:hover .edi-next-orbit{scale:1.055}
   }
 }
+.edi-notifications{position:relative;flex:none}
+.edi-notifications summary{position:relative;display:grid;place-items:center;cursor:pointer;list-style:none}
+.edi-notifications summary::-webkit-details-marker{display:none}
+.edi-notifications [data-notification-count]{position:absolute;inset-block-start:-.2rem;inset-inline-end:-.25rem;min-width:1.1rem;padding:.05rem .2rem;border-radius:1rem;background:var(--myid-brand);color:var(--myid-surface);font-size:.65rem;font-weight:750;line-height:1rem;text-align:center}
+.edi-notification-panel{position:absolute;z-index:20;inset-block-start:calc(100% + .6rem);inset-inline-end:0;width:min(20rem,calc(100vw - 4rem));max-height:50vh;overflow:auto;padding:.9rem;background:var(--myid-surface);color:var(--myid-ink);border:1px solid var(--myid-line);border-radius:var(--edi-radius);box-shadow:0 .6rem 1.4rem #0002;font-size:.82rem}
+.myid-portal .edi-notification-panel h2{margin:0 0 .65rem;font-size:.95rem}
+.edi-notification-panel p{margin:.45rem 0;color:var(--myid-muted)}
+.edi-notification-panel ul{display:grid;gap:.35rem;margin:.5rem 0 0;padding:0;list-style:none}
+.edi-notification-panel li{display:grid;gap:.2rem;padding:.4rem .55rem;border-radius:.4rem;background:var(--myid-soft)}
+.edi-notification-panel li.is-error,.edi-notification-panel a{color:var(--myid-brand)}
+.edi-notification-panel time{font-size:.7rem;color:var(--myid-muted)}

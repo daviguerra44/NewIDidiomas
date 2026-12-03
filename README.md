@@ -14,7 +14,7 @@ O site institucional apresenta a escola, a metodologia, os cursos, os materiais 
 
 Um **curso** reúne o plano pedagógico e os materiais-base. Uma **turma** coloca esse plano em um calendário com professor e alunos. Matrículas ligam os alunos à turma e organizam os registros de presença e avaliação.
 
-O MyID novo guarda seus próprios dados e sessões. A conexão opcional com o MyID original permite consultar registros da conta autorizada, com sessão separada.
+O formulário do MyID usa as contas acadêmicas. O adaptador do portal original fica separado para compatibilidade de integração.
 
 ## Como o sistema é organizado
 

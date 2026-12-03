@@ -16,7 +16,9 @@ Use a versão do Node.js indicada em `.nvmrc`. Em um Codespace, rode `nvm instal
 
 3. Abra `http://127.0.0.1:8787`. No Codespaces, abra **Ports → 8787 → Open in Browser**.
 
-Use **Minha conta MyID novo**. Os e-mails de teste são `admin@ididiomas.demo`, `professor@ididiomas.demo` e `aluno@ididiomas.demo`. Cada conta usa a senha correspondente no `.dev.vars`. O primeiro login prepara dados fictícios no banco local.
+Abra o formulário **Entrar no MyID**. Os e-mails de teste são `admin@ididiomas.demo`, `professor@ididiomas.demo` e `aluno@ididiomas.demo`. Cada conta usa a senha correspondente no `.dev.vars`. O primeiro login prepara dados fictícios no banco local.
+
+Para trocar o e-mail ou a senha da conta de administrador de teste, edite `ACADEMY_ADMIN_EMAIL` e `ACADEMY_ADMIN_PASSWORD` no `.dev.vars`, e reinicie o servidor. Sem e-mail configurado, use `admin@ididiomas.demo`. Contas individuais alteram suas credenciais em **Meu perfil**, com a senha atual.
 
 O banco e as contas do ambiente publicado são independentes. `npm run db:local` opera sobre o D1 local. Alterações no `.dev.vars` são lidas na próxima inicialização. Alterações no código exigem um novo build antes de `npm start`.
 

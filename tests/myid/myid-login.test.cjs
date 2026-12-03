@@ -1,27 +1,82 @@
-﻿const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),{parseHTML}=require('linkedom');
-const {document,Event}=parseHTML(fs.readFileSync('site/index.html','utf8')),dialog=document.querySelector('#login-dialog');dialog.showModal=()=>dialog.setAttribute('open','');dialog.close=()=>{dialog.removeAttribute('open');dialog.dispatchEvent(new Event('close'))};
-let siteSignedIn=true,redirects=[];let connected=false,configured=true,fail=false,posts=[],recoveries=[],changed=0;const location={hash:'',assign:url=>redirects.push(url)},window={MyID:{invalidate(){}},MyIDAuto:{start(){},accountChanged(){changed++}}};
-const context={document,window,location,console,fetch:async(url,options={})=>{if(!siteSignedIn)return {ok:false,status:401,json:async()=>({error:'Site sign-in required',code:'SITE_SIGN_IN_REQUIRED'})};if(url.endsWith('/recovery')){recoveries.push(JSON.parse(options.body));return {ok:true,json:async()=>({message:'Solicitação encaminhada.'})}}if(options.method==='POST'){posts.push(JSON.parse(options.body));return {ok:!fail,json:async()=>fail?{error:'Credenciais inválidas.'}:{connected:true}}}return {ok:true,json:async()=>({configured,connected,reason:'Conexão indisponível.'})}}};vm.runInNewContext(fs.readFileSync('public/myid-login.js','utf8'),context);
-(async()=>{
- const api=window.MyIDLogin,form=document.querySelector('#myid-entry-form'),username=document.querySelector('#myid-entry-username'),password=document.querySelector('#myid-entry-password');
- assert(!document.querySelector('#demo-enter'));assert(!document.querySelector('#myid-entry-connected'));
- await api.open();assert(dialog.hasAttribute('open'));assert(!form.hidden);assert.equal(document.querySelector('#myid-entry-submit').textContent,'Entrar');assert(document.querySelector('#myid-forgot'));
- assert.equal(username.type,'email');
- const submitted=posts.length;username.value='apelido';password.value='fixture';
- await form.onsubmit({preventDefault(){}});assert.equal(posts.length,submitted);
- username.value='test-user@example.test';password.value='test-password';fail=true;await form.onsubmit({preventDefault(){}});assert(dialog.hasAttribute('open'));assert.equal(password.value,'');assert(document.querySelector('#myid-entry-status').textContent.includes('inválidas'));
- fail=false;password.value='fixture';await form.onsubmit({preventDefault(){}});assert.equal(location.hash,'#/my-id');assert(!dialog.hasAttribute('open'));assert.equal(changed,1);
- connected=true;await api.open();assert(!dialog.hasAttribute('open'),'Connected account must bypass the dialog');assert.equal(location.hash,'#/my-id');
- await api.open(true);assert(dialog.hasAttribute('open'));document.querySelector('#myid-forgot').onclick();assert(form.hidden);const recovery=document.querySelector('#myid-recovery-form');assert(!recovery.hidden);document.querySelector('#myid-recovery-username').value='recover-user@example.test';await recovery.onsubmit({preventDefault(){},target:recovery});assert.equal(recoveries[0].username,'recover-user@example.test');assert(document.querySelector('#myid-entry-status').textContent.includes('encaminhada'));
- document.querySelector('#myid-back-login').onclick();assert(!form.hidden);configured=false;password.value='not-sent';const before=posts.length;await form.onsubmit({preventDefault(){}});assert.equal(posts.length,before);assert(document.querySelector('#myid-entry-status').textContent.includes('senha não foi enviada'));
- const selector=document.querySelector('#myid-access-mode');
- selector.value='local';
- selector.onchange();
- context.fetch=async()=>({ok:false,status:502,json:async()=>{throw new SyntaxError('Unexpected end of JSON input')}});
- password.value='fixture';
- await form.onsubmit({preventDefault(){}});
- assert.match(document.querySelector('#myid-entry-status').textContent,/HTTP 502/);
- assert(!document.querySelector('#myid-entry-submit').disabled);
- assert(!fs.readFileSync('public/myid-login.js','utf8').includes('signin-with-chatgpt'));assert.equal(redirects.length,0);
- console.log('Simple login passed: direct MyID login has no ChatGPT redirect; connected session goes straight to dashboard; disconnected session gets one login form; recovery is explicit; redundant buttons removed. Requests intercepted.');
-})().catch(e=>{console.error(e);process.exitCode=1});
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const { parseHTML } = require('linkedom');
+const { document, Event } = parseHTML(fs.readFileSync('site/index.html', 'utf8'));
+const dialog = document.querySelector('#login-dialog');
+dialog.showModal = () => dialog.setAttribute('open', '');
+dialog.close = () => {
+  dialog.removeAttribute('open');
+  dialog.dispatchEvent(new Event('close'));
+};
+const session = new Map();
+const posts = [];
+const paths = [];
+const navigation = [];
+const location = { hash: '', replace: path => navigation.push(path), reload: () => navigation.push('reload') };
+let user = null;
+let reply;
+let restarted = false;
+const context = {
+  document, window: {}, location, Headers,
+  sessionStorage: { setItem: (key, value) => session.set(key, value) },
+  fetch: async (url, options = {}) => {
+    paths.push(url);
+    if (options.method !== 'POST') return { ok: true, json: async () => ({ user }) };
+    posts.push(JSON.parse(options.body));
+    if (restarted) { restarted = false; return { status: 503, headers: new Headers({'Retry-After':'0'}) }; }
+    return reply;
+  },
+};
+vm.runInNewContext(fs.readFileSync('public/myid-login.js', 'utf8'), context);
+
+(async () => {
+  const { MyIDLogin } = context.window;
+  const form = document.querySelector('#myid-entry-form');
+  const username = document.querySelector('#myid-entry-username');
+  const password = document.querySelector('#myid-entry-password');
+  const feedback = document.querySelector('#myid-entry-status');
+  const submit = () => form.onsubmit({ preventDefault() {} });
+
+  await MyIDLogin.open();
+  assert(dialog.hasAttribute('open'));
+  assert.equal(form.querySelector('select'), null);
+  assert.equal(document.querySelector('#myid-recovery-form'), null);
+  assert.equal(username.type, 'email');
+
+  username.value = 'apelido';
+  password.value = 'fixture';
+  await submit();
+  assert.equal(posts.length, 0);
+
+  username.value = 'teste@example.test';
+  reply = { ok: false, status: 403, json: async () => ({ error: 'Origem inválida.' }) };
+  await submit();
+  assert.equal(password.value, '');
+  assert.equal(feedback.textContent, 'Origem inválida.');
+
+  password.value = 'fixture';
+  reply = { ok: false, status: 502, json: async () => { throw new SyntaxError('Unexpected end'); } };
+  await submit();
+  assert.match(feedback.textContent, /HTTP 502/);
+  assert(!document.querySelector('#myid-entry-submit').disabled);
+
+  document.querySelector('#myid-forgot').onclick();
+  assert.match(feedback.textContent, /administração do ID/);
+  password.value = 'fixture';
+  reply = { ok: true, json: async () => ({ user: { role: 'admin' } }) };
+  restarted = true;
+  const beforeRestart = posts.length;
+  await submit();
+  assert.equal(posts.length, beforeRestart + 2);
+  assert.deepEqual(navigation, ['/#/my-id', 'reload']);
+  assert.equal(session.get('myid-login-mode'), 'admin');
+
+  dialog.close();
+  user = { role: 'teacher' };
+  await MyIDLogin.open();
+  assert(!dialog.hasAttribute('open'));
+  assert.equal(location.hash, '#/my-id');
+  assert.equal(session.get('myid-login-mode'), 'teacher');
+  assert(paths.every(path => path === '/api/myid/academy/auth'));
+})().catch(error => { console.error(error); process.exitCode = 1; });

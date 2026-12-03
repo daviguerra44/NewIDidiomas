@@ -46,8 +46,57 @@
  const field=({name,label,type='text',value='',required=false,options=[],min,max,step,placeholder=''})=>{const props=` name="${escape(name)}"${required?' required':''}${min!=null?` min="${escape(min)}"`:''}${max!=null?` max="${escape(max)}"`:''}${step!=null?` step="${escape(step)}"`:''}`;let input;if(type==='select')input=`<select${props}>${options.map(o=>`<option value="${escape(o.value)}" ${String(o.value)===String(value)?'selected':''}>${escape(o.label)}</option>`).join('')}</select>`;else if(type==='textarea')input=`<textarea${props}>${escape(value)}</textarea>`;else input=`<input type="${escape(type)}"${props} value="${escape(value)}" placeholder="${escape(placeholder)}">`;return `<label>${escape(label)}${input}</label>`;};
  const fields=items=>`<div class="edi-form-grid academy-form-grid">${items.map(field).join('')}</div>`;
  const loading=()=>'<div class="edi-pending" role="status"><span class="edi-pending-label">Abrindo seu painel</span><div aria-hidden="true" class="edi-pending-skeleton"><i></i><i></i><i></i></div></div>';
+ let notificationOwner,notificationPanel,unreadNotices=0;
+ const recentNotices=[];
+ const noticeTime=new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ function paintNotifications(){
+   if(!notificationPanel?.isConnected)return;
+   const counter=notificationPanel.querySelector('[data-notification-count]');
+   counter.hidden=unreadNotices===0;
+   counter.textContent=unreadNotices||'';
+   notificationPanel.querySelector('summary').setAttribute('aria-label',unreadNotices?'Notificações, '+unreadNotices+' novas':'Notificações');
+   notificationPanel.querySelector('[data-notification-history]').innerHTML=recentNotices.length
+    ?'<ul>'+recentNotices.map(note=>'<li class="'+(note.error?'is-error':'')+'"><span>'+escape(note.text)+'</span><time datetime="'+note.at.toISOString()+'">'+noticeTime.format(note.at)+'</time></li>').join('')+'</ul>'
+    :'<p>Nenhuma notificação recente.</p>';
+ }
+ function clearNotifications(){
+   notificationOwner=undefined;
+   recentNotices.length=0;
+   unreadNotices=0;
+   if(notificationPanel)notificationPanel.remove();
+   notificationPanel=undefined;
+ }
+ function bindNotifications(host,owner,{pending=0,href=''}={}){
+   if(!host||!owner)return;
+   if(notificationOwner!==owner){clearNotifications();notificationOwner=owner;}
+   if(notificationPanel?.parentElement!==host){
+     notificationPanel=document.createElement('details');
+     notificationPanel.className='edi-notifications';
+     notificationPanel.innerHTML='<summary class="edi-icon-btn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span data-notification-count hidden></span></summary><div class="edi-notification-panel"><h2>Notificações</h2><div data-notification-pending></div><div data-notification-history></div></div>';
+     notificationPanel.ontoggle=()=>{if(notificationPanel?.open){unreadNotices=0;paintNotifications();}};
+     notificationPanel.onkeydown=event=>{
+       if(event.key==='Escape'&&notificationPanel?.open){notificationPanel.open=false;notificationPanel.querySelector('summary').focus();}
+     };
+     host.prepend(notificationPanel);
+   }
+   notificationPanel.querySelector('[data-notification-pending]').innerHTML=pending&&href
+    ?'<a href="'+escape(href)+'">'+pending+' '+(pending===1?'pendência':'pendências')+'</a>':'';
+   paintNotifications();
+ }
+ document.addEventListener('click',event=>{
+   if(notificationPanel?.open&&!notificationPanel.contains(event.target))notificationPanel.open=false;
+ });
  const noticeTimers=new WeakMap();
  const toast=(message,tone='success')=>{
+   if(notificationOwner&&notificationPanel?.isConnected){
+     const text=String(message??'').trim();
+     if(text){
+       recentNotices.unshift({text,at:new Date(),error:tone==='error'});
+       recentNotices.length=Math.min(recentNotices.length,20);
+       if(!notificationPanel.open)unreadNotices=Math.min(unreadNotices+1,20);
+       paintNotifications();
+     }
+   }
    const dialog=document.querySelector('dialog.edi-dialog[open]');
    let region=dialog?.querySelector('[data-dialog-toast]');
    if(dialog&&!region){
@@ -434,5 +483,5 @@
      queueMicrotask(sync);
    }
  }
- window.MyIDUI=Object.freeze({escape,attributes,button,heading,panel,stat,empty,searchField,bindSearch,normalizeSearch,list,tableList,emptyTableRow,field,fields,loading,toast,motionControl,sortGrip,bindSortable,sortBounds,animateLayout,avatarForm,bindAcademyAvatar,courseCard,materialCard,pdfCover,bindPdfCovers,performanceCard,nextLessonCard,calendarCard,attendanceCounts,courseAccess,overviewWidgets,bindCountdowns,stopCountdowns,bindSelects,scoreTone,scoreNumber,widgetBoard,widgetSlot,bindWidgetBoard,releaseWidgetBoard,orderNavigation});
+ window.MyIDUI=Object.freeze({escape,attributes,button,heading,panel,stat,empty,searchField,bindSearch,normalizeSearch,list,tableList,emptyTableRow,field,fields,loading,toast,bindNotifications,clearNotifications,motionControl,sortGrip,bindSortable,sortBounds,animateLayout,avatarForm,bindAcademyAvatar,courseCard,materialCard,pdfCover,bindPdfCovers,performanceCard,nextLessonCard,calendarCard,attendanceCounts,courseAccess,overviewWidgets,bindCountdowns,stopCountdowns,bindSelects,scoreTone,scoreNumber,widgetBoard,widgetSlot,bindWidgetBoard,releaseWidgetBoard,orderNavigation});
 })();

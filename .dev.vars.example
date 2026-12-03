@@ -1,5 +1,6 @@
 # Copie para .dev.vars e substitua pelos seus valores de desenvolvimento.
 ACADEMY_SESSION_KEY=
+ACADEMY_ADMIN_EMAIL=admin@ididiomas.demo
 ACADEMY_ADMIN_PASSWORD=
 ACADEMY_TEACHER_PASSWORD=
 ACADEMY_STUDENT_PASSWORD=

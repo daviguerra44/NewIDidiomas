@@ -75,6 +75,11 @@ async function test(role,entry='overview',saved=new Map()){
  assert(document.querySelector('#myid-staff-styles').getAttribute('href').includes('myid-staff.css'));
  assert(!document.querySelector('link[href*="academy.css"]'));
  assert.equal(document.querySelector('.edi-logo strong').textContent,'MyID');
+ const notifications=document.querySelector('.edi-notifications');
+ assert(notifications,'staff header has the same notification center');
+ window.MyIDUI.toast('Presença salva.','complete');
+ assert.match(notifications.querySelector('[data-notification-history]').textContent,/Presença salva/);
+ assert.equal(notifications.querySelector('[data-notification-count]').textContent,'1');
  if(entry!=='overview'){
    const heading=()=>document.querySelector('.edi-heading h1').textContent;
    if(entry==='grades?turma=advanced&aluno=s2'){
