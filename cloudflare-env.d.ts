@@ -8,6 +8,7 @@ declare namespace Cloudflare {
     MYID_ALLOW_INSECURE_HTTP?: string;
     MYID_SESSION_KEY?: string;
     ACADEMY_SESSION_KEY?: string;
+    MYID_CODESPACES_ORIGIN?: string;
     ACADEMY_ADMIN_PASSWORD?: string;
     ACADEMY_TEACHER_PASSWORD?: string;
     ACADEMY_STUDENT_PASSWORD?: string;

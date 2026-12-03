@@ -2,6 +2,19 @@ import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
+// The local Worker can receive an HTTP URL after Codespaces terminates HTTPS.
+function codespacesRequest(request: Request, previewOrigin?: string) {
+  if (!previewOrigin || request.headers.get('origin') !== previewOrigin) return request;
+  const url = new URL(request.url);
+  const preview = new URL(previewOrigin);
+  if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost', preview.hostname].includes(url.hostname)) return request;
+
+  url.protocol = preview.protocol;
+  url.hostname = preview.hostname;
+  url.port = preview.port;
+  return new Request(url, request);
+}
+
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     let binding = ctx.props?.CONNECTORS;
@@ -23,7 +36,7 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    return runWithConnectorBinding(binding, () => handler.fetch(codespacesRequest(request, env.MYID_CODESPACES_ORIGIN), env, ctx));
   },
 };
 
