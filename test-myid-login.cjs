@@ -14,6 +14,14 @@ const context={document,window,location,console,fetch:async(url,options={})=>{if
  connected=true;await api.open();assert(!dialog.hasAttribute('open'),'Connected account must bypass the dialog');assert.equal(location.hash,'#/my-id');
  await api.open(true);assert(dialog.hasAttribute('open'));document.querySelector('#myid-forgot').onclick();assert(form.hidden);const recovery=document.querySelector('#myid-recovery-form');assert(!recovery.hidden);document.querySelector('#myid-recovery-username').value='recover-user@example.test';await recovery.onsubmit({preventDefault(){},target:recovery});assert.equal(recoveries[0].username,'recover-user@example.test');assert(document.querySelector('#myid-entry-status').textContent.includes('encaminhada'));
  document.querySelector('#myid-back-login').onclick();assert(!form.hidden);configured=false;password.value='not-sent';const before=posts.length;await form.onsubmit({preventDefault(){}});assert.equal(posts.length,before);assert(document.querySelector('#myid-entry-status').textContent.includes('senha não foi enviada'));
+ const selector=document.querySelector('#myid-access-mode');
+ selector.value='local';
+ selector.onchange();
+ context.fetch=async()=>({ok:false,status:502,json:async()=>{throw new SyntaxError('Unexpected end of JSON input')}});
+ password.value='fixture';
+ await form.onsubmit({preventDefault(){}});
+ assert.match(document.querySelector('#myid-entry-status').textContent,/HTTP 502/);
+ assert(!document.querySelector('#myid-entry-submit').disabled);
  assert(!fs.readFileSync('public/myid-login.js','utf8').includes('signin-with-chatgpt'));assert.equal(redirects.length,0);
  console.log('Simple login passed: direct MyID login has no ChatGPT redirect; connected session goes straight to dashboard; disconnected session gets one login form; recovery is explicit; redundant buttons removed. Requests intercepted.');
 })().catch(e=>{console.error(e);process.exitCode=1});
