@@ -26,6 +26,10 @@ ACADEMY_STUDENT_PASSWORD=SUBSTITUA_POR_OUTRA_SENHA_LOCAL
 
 Com os valores acima configurados, entre com `admin@ididiomas.demo`, `professor@ididiomas.demo` ou `aluno@ididiomas.demo` e a senha correspondente. O primeiro login dessas contas inicializa a amostra acadêmica no D1 local. Para regenerar o build após uma edição, rode `npm run build`. Use `npm run check` para tipos e testes e `npm run lint` para a análise estática.
 
+### Origem no GitHub Codespaces
+
+Abra a porta 8787 em uma aba própria pelo painel **Ports**. Se você usa outro endereço para abrir a prévia, adicione `MYID_CODESPACES_ORIGIN` ao arquivo `.dev.vars` com o endereço HTTPS até o fim do domínio, sem barra nem caminho. Reinicie o servidor após salvar.
+
 ## Estrutura
 
 | Caminho | Conteúdo |

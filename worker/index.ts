@@ -2,12 +2,12 @@ import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
-// The local Worker can receive an HTTP URL after Codespaces terminates HTTPS.
+// The local launcher supplies the exact public preview origin independently of the proxy.
 function codespacesRequest(request: Request, previewOrigin?: string) {
   if (!previewOrigin || request.headers.get('origin') !== previewOrigin) return request;
   const url = new URL(request.url);
   const preview = new URL(previewOrigin);
-  if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost', preview.hostname].includes(url.hostname)) return request;
+  if (url.origin === preview.origin) return request;
 
   url.protocol = preview.protocol;
   url.hostname = preview.hostname;
