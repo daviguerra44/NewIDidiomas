@@ -6,7 +6,7 @@ Este repositório parte da versão 91 publicada. Contém código, migrações, t
 
 ## Rodar no computador
 
-Use Node.js 24 e npm. No diretório do projeto:
+Use a versão do Node.js indicada em `.nvmrc`. No GitHub Codespaces, execute `nvm install && nvm use` no terminal antes de instalar as dependências. No diretório do projeto:
 
 ```sh
 npm ci

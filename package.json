@@ -53,6 +53,16 @@
   "overrides": {
     "miniflare": {
       "sharp": "0.35.4"
+    },
+    "@napi-rs/wasm-runtime@0.2.12": {
+      "@emnapi/core": "1.10.0",
+      "@emnapi/runtime": "1.10.0"
+    },
+    "@rolldown/binding-wasm32-wasi": {
+      "@napi-rs/wasm-runtime": {
+        "@emnapi/core": "1.10.0",
+        "@emnapi/runtime": "1.10.0"
+      }
     }
   }
 }
